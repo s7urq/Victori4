@@ -46,8 +46,11 @@ No asigna, no etiqueta, no toma ni pasa chats.
 
 ### En n8n y Chatwoot
 
-- Workflow **"Victoria v1 · macros"** (`EUrTUeEsoM0uABjH`), webhook
-  `https://n8n.kobumascotas.com.ar/webhook/victoria-v1-macros`.
+- Workflow **"Victoria v1 · macros"** (`EUrTUeEsoM0uABjH`), **publicado el
+  27/11/2026**. Webhook `https://n8n.kobumascotas.com.ar/webhook/victoria-v1-macros`,
+  registrado en Chatwoot como webhook id 3 (`victoria-v1-macros`, solo
+  `message_created`).
+- Para apagarla: despublicar el workflow en n8n. No hace falta tocar Chatwoot.
 - Usa la credencial del token de la agente Victoria (header `api-access-token`).
 - Macros de Chatwoot: `combo` (id 1) y `cat` (id 3). Si se borran y se
   rehacen, cambian los ids: actualizar `MACROS` en `logica.js`.
