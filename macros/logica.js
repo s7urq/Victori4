@@ -15,6 +15,12 @@ function botonDeTexto(texto) {
   return null;
 }
 
+// Un saludo suelto ("hola", "buenas", "buen día"...) no cambia nada: no frena la macro.
+function esSaludo(texto) {
+  const t = normal(texto).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return /^(hola+|holis|buenas+|buen dia|buenos dias|buenas tardes|buenas noches)( (hola+|buenas+|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas))*$/.test(t);
+}
+
 // Un botón de plantilla llega como mensaje del cliente que responde a uno nuestro (in_reply_to).
 function boton(m) {
   if (m.message_type !== 0 || m.private) return null;
@@ -22,11 +28,11 @@ function boton(m) {
   return botonDeTexto(m.content);
 }
 
-// Filtrar (al llegar el aviso de Chatwoot): solo los mensajes que parecen botón esperan los 30 segundos.
+// Filtrar (al llegar el aviso de Chatwoot): solo los mensajes que parecen botón (o un saludo) esperan los 30 segundos.
 function filtrar(body) {
   const b = body || {};
   if (b.event !== 'message_created' || b.message_type !== 'incoming' || b.private || !b.conversation) return null;
-  if (!botonDeTexto(b.content)) return null;
+  if (!botonDeTexto(b.content) && !esSaludo(b.content)) return null;
   return { conversation_id: b.conversation.id, message_id: b.id };
 }
 
@@ -43,10 +49,12 @@ function decidir(payload, messageId) {
   if (!tanda.length) return { nada: 'ya le contestaron' };
   if (!nuestro) return { nada: 'no hay un mensaje nuestro antes' };
   if (nuestro.sender && nuestro.sender.id === VICTORIA_ID) return { nada: 'Victoria ya contestó antes' };
-  const botones = tanda.map(boton);
+  const sinSaludos = tanda.filter(m => !(m.message_type === 0 && !(m.attachments || []).length && esSaludo(m.content)));
+  if (!sinSaludos.length) return { nada: 'solo saludó' };
+  const botones = sinSaludos.map(boton);
   if (botones.some(x => !x)) return { nada: 'el cliente escribió algo que no es un botón' };
   const macro = botones.includes('cat') ? 'cat' : 'combo';
   return { macro, macro_id: MACROS[macro] };
 }
 
-if (typeof module !== 'undefined') module.exports = { botonDeTexto, boton, filtrar, decidir, MACROS, VICTORIA_ID };
+if (typeof module !== 'undefined') module.exports = { esSaludo, botonDeTexto, boton, filtrar, decidir, MACROS, VICTORIA_ID };

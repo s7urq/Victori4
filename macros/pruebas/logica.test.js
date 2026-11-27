@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { filtrar, decidir } = require('../logica');
+const { filtrar, decidir, esSaludo } = require('../logica');
 
 const SANTIAGO = { id: 2, type: 'user' }, VICTORIA = { id: 6, type: 'user' };
 const plantilla = (id, sender = SANTIAGO) => ({ id, message_type: 1, private: false, content: 'Hola! Por este Black Friday...', content_attributes: {}, sender });
@@ -51,4 +51,29 @@ test('filtrar: solo mensajes entrantes que parecen botón', () => {
   assert.strictEqual(filtrar(b({ content: 'Ver catálogo', message_type: 'outgoing' })), null);
   assert.strictEqual(filtrar(b({ content: 'Ver catálogo', private: true })), null);
   assert.strictEqual(filtrar(b({ content: 'Hola! Quiero el combo Llegó para quedarse' })), null); // anuncio, no botón
+});
+
+test('chat 274 real: "Hola!" y el botón → combo', () => {
+  assert.deepStrictEqual(decidir([plantilla(37415), texto(37429, 'Hola!'), boton(37430, 'Ver combo de 15 camas', 37415)], 37430), { macro: 'combo', macro_id: 1 });
+});
+
+test('botón y después "buenas" → igual va la macro', () => {
+  assert.strictEqual(decidir([plantilla(10), boton(11, 'Ver catálogo', 10), texto(12, 'Buenas!! 😊')], 12).macro, 'cat');
+});
+
+test('solo saluda, sin botón → nada', () => {
+  assert.ok(decidir([plantilla(10), texto(11, 'Hola')], 11).nada);
+});
+
+test('saludo más una pregunta → nada', () => {
+  assert.ok(decidir([plantilla(10), texto(11, 'Hola'), boton(12, 'Ver catálogo', 10), texto(13, 'hola, cuánto sale?')], 13).nada);
+});
+
+test('esSaludo', () => {
+  for (const t of ['Hola!', 'holaa', 'Buenas', 'Buen día', 'Hola buenas tardes', 'Hola, qué tal?', 'buenas noches 🙌']) assert.ok(esSaludo(t), t);
+  for (const t of ['Hola, cuánto sale?', 'no tengo local', 'hola quiero el combo', '']) assert.ok(!esSaludo(t), t);
+});
+
+test('filtrar deja pasar el saludo (puede venir después del botón)', () => {
+  assert.deepStrictEqual(filtrar({ event: 'message_created', message_type: 'incoming', private: false, conversation: { id: 5 }, id: 9, content: 'Hola!' }), { conversation_id: 5, message_id: 9 });
 });

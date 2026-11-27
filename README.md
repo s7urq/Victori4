@@ -28,7 +28,8 @@ Chatwoot → Filtrar → Esperar 30 s → Leer chat → Decidir → Mandar macro
 - **Decidir:** contesta solo si, pasados los 30 s:
   - el último mensaje del chat es el botón (si escribió algo después, nada);
   - todo lo que mandó desde nuestro último mensaje son botones (si escribió
-    texto, nada);
+    texto, nada). Un saludo suelto ("hola", "buenas", "buen día") no cuenta:
+    "Hola!" + botón igual recibe la macro;
   - nuestro último mensaje no es de Victoria (no repite).
 - **Mandar macro:** corre la macro de Chatwoot tal cual está (textos y fotos).
   Para cambiar lo que dice, se edita la macro en Chatwoot; no hay que tocar n8n.
