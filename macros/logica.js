@@ -57,4 +57,27 @@ function decidir(payload, messageId) {
   return { macro, macro_id: MACROS[macro] };
 }
 
-if (typeof module !== 'undefined') module.exports = { esSaludo, botonDeTexto, boton, filtrar, decidir, MACROS, VICTORIA_ID };
+// Pasos de la macro, uno por uno: Victoria manda cada texto y cada foto por separado y, después de
+// cada foto, espera a que WhatsApp la entregue (si no, el texto que sigue puede llegar antes).
+// Solo se usan "mandar mensaje" y "mandar adjunto"; el resto de las acciones de la macro no se hacen.
+function pasos(macro, conversacion) {
+  const m = (macro && macro.payload) || macro || {};
+  const archivos = Object.fromEntries((m.files || []).map(f => [String(f.blob_id), f]));
+  const out = [];
+  for (const a of m.actions || []) {
+    const p = (a.action_params || [])[0];
+    if (a.action_name === 'send_message' && p) out.push({ tipo: 'texto', texto: String(p), conversacion });
+    if (a.action_name === 'send_attachment' && archivos[String(p)]) out.push({ tipo: 'foto', url: archivos[String(p)].file_url, nombre: archivos[String(p)].filename, conversacion });
+  }
+  return out;
+}
+
+const ENTREGA_MAX = 20; // segundos: si WhatsApp no confirma la foto en este tiempo, se sigue igual
+// ¿Ya llegó la foto? Lista si WhatsApp la entregó (o la leyó), si falló, o si pasó el tope.
+function entregada(payload, msgId, desde, ahora) {
+  const m = (payload || []).find(x => x.id === msgId);
+  const estado = m ? m.status : null;
+  return ['delivered', 'read', 'failed'].includes(estado) || ahora - desde > ENTREGA_MAX;
+}
+
+if (typeof module !== 'undefined') module.exports = { pasos, entregada, ENTREGA_MAX, esSaludo, botonDeTexto, boton, filtrar, decidir, MACROS, VICTORIA_ID };

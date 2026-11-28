@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { filtrar, decidir, esSaludo } = require('../logica');
+const { filtrar, decidir, esSaludo, pasos, entregada } = require('../logica');
 
 const SANTIAGO = { id: 2, type: 'user' }, VICTORIA = { id: 6, type: 'user' };
 const plantilla = (id, sender = SANTIAGO) => ({ id, message_type: 1, private: false, content: 'Hola! Por este Black Friday...', content_attributes: {}, sender });
@@ -76,4 +76,30 @@ test('esSaludo', () => {
 
 test('filtrar deja pasar el saludo (puede venir después del botón)', () => {
   assert.deepStrictEqual(filtrar({ event: 'message_created', message_type: 'incoming', private: false, conversation: { id: 5 }, id: 9, content: 'Hola!' }), { conversation_id: 5, message_id: 9 });
+});
+
+test('pasos: macro combo real → texto, foto, texto, texto (en orden)', () => {
+  const macro = { payload: { id: 1, name: 'combo', actions: [
+    { action_name: 'send_message', action_params: ['Buenas!'] },
+    { action_name: 'send_attachment', action_params: [9070] },
+    { action_name: 'send_message', action_params: ['Este es el combo!'] },
+    { action_name: 'send_message', action_params: ['Querés ver fotos de cada modelo?'] },
+    { action_name: 'add_label', action_params: ['x'] },
+  ], files: [{ blob_id: 9070, file_url: 'https://chat/foto.jpg', filename: 'foto.jpg' }, { blob_id: 8874, file_url: 'https://chat/vieja.png', filename: 'vieja.png' }] } };
+  assert.deepStrictEqual(pasos(macro, 5), [
+    { tipo: 'texto', texto: 'Buenas!', conversacion: 5 },
+    { tipo: 'foto', url: 'https://chat/foto.jpg', nombre: 'foto.jpg', conversacion: 5 },
+    { tipo: 'texto', texto: 'Este es el combo!', conversacion: 5 },
+    { tipo: 'texto', texto: 'Querés ver fotos de cada modelo?', conversacion: 5 },
+  ]);
+});
+
+test('entregada: espera hasta delivered/read/failed o 20 s', () => {
+  const p = e => [{ id: 7, status: e }];
+  assert.strictEqual(entregada(p('sent'), 7, 100, 105), false);
+  assert.strictEqual(entregada(p('delivered'), 7, 100, 105), true);
+  assert.strictEqual(entregada(p('read'), 7, 100, 105), true);
+  assert.strictEqual(entregada(p('failed'), 7, 100, 105), true);
+  assert.strictEqual(entregada(p('sent'), 7, 100, 121), true);
+  assert.strictEqual(entregada(null, 7, 100, 105), false);
 });

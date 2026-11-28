@@ -19,7 +19,7 @@ Sin IA. Hace una sola cosa:
 Cómo funciona:
 
 ```
-Chatwoot → Filtrar → Esperar 30 s → Leer chat → Decidir → Mandar macro → Marcar leído
+Chatwoot → Filtrar → Esperar 30 s → Leer chat → Decidir → Leer macro → Pasos → (uno por uno: texto | foto + esperar entrega) → Marcar leído
 ```
 
 - **Filtrar:** solo pasan los mensajes del cliente que parecen botón. Todo lo
@@ -31,8 +31,15 @@ Chatwoot → Filtrar → Esperar 30 s → Leer chat → Decidir → Mandar macro
     texto, nada). Un saludo suelto ("hola", "buenas", "buen día") no cuenta:
     "Hola!" + botón igual recibe la macro;
   - nuestro último mensaje no es de Victoria (no repite).
-- **Mandar macro:** corre la macro de Chatwoot tal cual está (textos y fotos).
-  Para cambiar lo que dice, se edita la macro en Chatwoot; no hay que tocar n8n.
+- **Mandar la macro, paso a paso:** lee la macro de Chatwoot y manda cada
+  texto y cada foto por separado, en orden. Después de cada foto espera a que
+  WhatsApp la marque entregada (máximo 20 s) antes de seguir; si no, el texto
+  que sigue puede llegarle al cliente antes que la foto. Solo usa las acciones
+  "mandar mensaje" y "mandar adjunto" de la macro. Para cambiar lo que dice, se
+  edita la macro en Chatwoot; no hay que tocar n8n.
+- **Probar:** el workflow tiene un disparador "Probar" (solo a mano) que manda
+  la macro elegida a un chat de prueba (`CHAT_PRUEBA` y `MACRO_PRUEBA` al
+  construir).
 - **Marcar leído:** el chat queda sin no leídos. Los que Victoria no contestó
   siguen con su contador para que los vea Santiago.
 
