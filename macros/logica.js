@@ -1,6 +1,6 @@
 // Victoria · combos de Navidad. Sin IA.
 // Recorre un solo camino feliz: botón → "Dalee, te paso el detalle!" → placa del combo que tocó →
-// "De dónde sos? Así te digo cuándo te llegaría!" → sigue Santiago.
+// "Querés que veamos cuándo te estaría llegando?" → sigue Santiago.
 // Si el chat se sale de ese camino, no contesta nada y lo ve Santiago.
 
 const VICTORIA_ID = 6; // agente Victoria en Chatwoot
