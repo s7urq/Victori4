@@ -17,7 +17,12 @@ const PIEZAS = {
   camas: 'placa-camas', // placa "Navidad con Kobu"
   pregunta: 'pregunta-fotos', // "Te gustaría encargar un combo? Lo despachamos el lunes!"
   fotos: 'fotos', // tanda de ropa + tanda de camas + "Cuál te copó más?"
+  autoIntro: 'auto-intro', // "Holaa, te dejo info de los combos!" (a los que contestó el contestador del local)
+  autoCierre: 'auto-cierre', // "Despachamos todos los combos el lunes!" + precio especial, sin preguntar
 };
+// Si a la plantilla la contesta el contestador automático del local, Victoria manda los 2 combos con
+// otra intro y otro cierre. Con false, esos chats quedan para Santiago.
+const CONTESTAR_AUTOMATICAS = true;
 
 const normal = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const palabras = s => normal(s).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -34,7 +39,7 @@ function botonDeTexto(texto) {
 
 // Un saludo suelto ("hola", "buenas", "buen día"...) no cambia nada.
 function esSaludo(texto) {
-  return /^(hola+|holis|buenas+|buen dia|buenos dias|buenas tardes|buenas noches)( (hola+|buenas+|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas))*$/.test(palabras(texto));
+  return /^(hola+|holi+s*|buenas+|buen dia|buenos dias|buenas tardes|buenas noches)( (hola+|buenas+|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas))*$/.test(palabras(texto));
 }
 
 // ¿Dijo que sí? Solo frases cortas hechas de estas palabras, y al menos una tiene que ser un sí.
@@ -56,11 +61,38 @@ function boton(m) {
 
 const soloTexto = m => m.message_type === 0 && !(m.attachments || []).length;
 
+// ¿Pidió un combo escribiendo? ("ropita", "y el de camas?", "pasame el otro", "los dos").
+// Solo frases cortas hechas de estas palabras; con cualquier otra palabra ("envío", "precio de la cama
+// grande", "no") ya no es el camino y lo ve Santiago. Devuelve los pedidos (ropa, camas, otro, ambos) o null.
+const PIDE = { ropa: /^(ropa|ropas|ropita|ropitas|accesorio|accesorios|prendas)$/, camas: /^(cama|camas|camita|camitas)$/, otro: /^(otro|otra|segundo|2do)$/, ambos: /^(ambos|ambas|dos|2)$/ };
+const RELLENO_PIDE = /^(y|e|el|la|los|las|de|del|un|una|uno|combo|combos|ver|quiero|queria|quisiera|me|interesa|interesaria|mostrame|pasame|pasas|mandame|mandas|podes|podrias|tambien|tmb|info|informacion|detalle|detalles|data|porfa|porfi|por|favor|gracias|hola|holaa|buenas|si|dale|que|trae|tenes|mas|sobre|a|al|con|para|ver|de|ok|bueno|perfecto|genial|el|otro)$/;
+// Palabras sueltas que acompañan un botón ("Mostrame este también porfa"): no cambian nada.
+function esRelleno(texto) {
+  const t = normal(texto).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return !!t && t.length <= 60 && t.split(' ').every(p => RELLENO_PIDE.test(p) || /^(este|esta|ese|esa|estos|esos|tambien|porfa|plis)$/.test(p));
+}
+
+// ¿Es la respuesta automática de un local? ("Gracias por comunicarte con...", "en breve te respondemos"...)
+const AUTO = /(gracias por (comunicarte|contactarte|contactarnos|comunicarse|tu mensaje|escribir)|te comunicaste con|en breve|a la brevedad|lo antes posible|te responder|le responder|responderemos|nos comunicaremos|nos pondremos en contacto|fuera de(l)? horario|mensaje automatico|respuesta automatica|horario de atencion|horario habitual|nuestros horarios|bienvenid|en este momento|en estos momentos|no podemos atender|dejanos tu|deja(nos)? tu (mensaje|consulta)|para solicitar turno)/;
+const esAutomatica = texto => AUTO.test(normal(texto));
+
+function pideCombo(texto) {
+  const t = normal(texto).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t || t.length > 60) return null;
+  const pedidos = new Set();
+  for (const p of t.split(' ')) {
+    const k = Object.keys(PIDE).find(k => PIDE[k].test(p));
+    if (k) pedidos.add(k);
+    else if (!RELLENO_PIDE.test(p)) return null;
+  }
+  return pedidos.size ? [...pedidos] : null;
+}
+
 // Filtrar (al llegar el aviso de Chatwoot): solo esperan los 30 s los mensajes que pueden ser parte del camino.
 function filtrar(body) {
   const b = body || {};
   if (b.event !== 'message_created' || b.message_type !== 'incoming' || b.private || !b.conversation) return null;
-  if (!botonDeTexto(b.content) && !esSaludo(b.content) && !esSi(b.content)) return null;
+  if (!botonDeTexto(b.content) && !esSaludo(b.content) && !esSi(b.content) && !pideCombo(b.content) && !(CONTESTAR_AUTOMATICAS && esAutomatica(b.content))) return null;
   return { conversation_id: b.conversation.id, message_id: b.id };
 }
 
@@ -88,21 +120,43 @@ function decidir(payload, messageId, attrs) {
 
   const guardado = leerEstado(attrs);
   const tocados = tanda.filter(boton);
-  const ancla = tocados.length ? String(tocados[tocados.length - 1].content_attributes.in_reply_to) : guardado.ancla;
+  const ancla = tocados.length ? String(tocados[tocados.length - 1].content_attributes.in_reply_to) : (guardado.ancla || String(nuestro.id));
   const yaMando = new Set(ancla === guardado.ancla ? guardado.items : []);
   const deVictoria = !!(nuestro.sender && nuestro.sender.id === VICTORIA_ID);
   if (yaMando.size && !deVictoria) return { nada: 'alguien del equipo escribió en el chat: Victoria ya no se mete' };
   if (!yaMando.size && deVictoria) return { nada: 'Victoria escribió pero no hay estado: no se arriesga' };
   const esperaSi = OFRECER_FOTOS && deVictoria && (yaMando.has('ropa') || yaMando.has('camas')) && !yaMando.has('fotos');
+  // Pedir un combo escribiendo vale después de que Victoria mandó una placa, o como respuesta directa a la
+  // plantilla de Navidad (sin botón: "ropita").
+  const recibioCombo = deVictoria && (yaMando.has('ropa') || yaMando.has('camas'));
+  const aPlantilla = !yaMando.size && !deVictoria && /navid/.test(normal(nuestro.content));
+  const aceptaPedido = recibioCombo || aPlantilla;
 
+  const conBoton = tanda.some(boton);
   const botones = [];
-  let si = false;
+  let si = false, automatica = false;
   for (const m of tanda) {
     const b = boton(m);
+    const pide = !b && aceptaPedido && soloTexto(m) ? pideCombo(m.content) : null;
     if (b) botones.push(b);
     else if (soloTexto(m) && esSaludo(m.content)) continue;
+    else if (conBoton && soloTexto(m) && esRelleno(m.content)) continue;
+    else if (CONTESTAR_AUTOMATICAS && aPlantilla && soloTexto(m) && esAutomatica(m.content)) automatica = true;
     else if (esperaSi && soloTexto(m) && esSi(m.content)) si = true;
+    else if (pide) {
+      for (const p of pide) {
+        if (p === 'ambos') botones.push('ropa', 'camas');
+        else if (p === 'otro') {
+          const falta = ['ropa', 'camas'].filter(c => !yaMando.has(c));
+          if (falta.length !== 1) return { nada: 'pidió "el otro" pero no queda claro cuál' };
+          botones.push(falta[0]);
+        } else botones.push(p);
+      }
+    }
     else return { nada: 'el cliente escribió algo fuera del camino' };
+  }
+  if (automatica && !botones.length) {
+    return { piezas: [PIEZAS.autoIntro, PIEZAS.ropa, PIEZAS.camas, PIEZAS.autoCierre], estado: `${ancla}:auto,ropa,camas` };
   }
   if (!botones.length && !si) return { nada: 'solo saludó' };
 
@@ -160,4 +214,4 @@ function entregada(payload, msgId, desde, ahora) {
   return ['delivered', 'read', 'failed'].includes(estado) || ahora - desde > ENTREGA_MAX;
 }
 
-if (typeof module !== 'undefined') module.exports = { OFRECER_FOTOS, soloTexto, normal, palabras, SI, RELLENO, pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };
+if (typeof module !== 'undefined') module.exports = { CONTESTAR_AUTOMATICAS, AUTO, esAutomatica, esRelleno, pideCombo, PIDE, RELLENO_PIDE, OFRECER_FOTOS, soloTexto, normal, palabras, SI, RELLENO, pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };

@@ -190,3 +190,83 @@ test('entregada: espera hasta delivered/read/failed o 20 s', () => {
   assert.strictEqual(entregada(p('sent'), 7, 100, 121), true);
   assert.strictEqual(entregada(null, 7, 100, 105), false);
 });
+
+// ── Pide un combo escribiendo ──
+const { pideCombo } = require('../logica');
+test('pideCombo: frases cortas que piden un combo', () => {
+  assert.deepStrictEqual(pideCombo('ropita'), ['ropa']);
+  assert.deepStrictEqual(pideCombo('Y el de camas?'), ['camas']);
+  assert.deepStrictEqual(pideCombo('pasame el otro porfa'), ['otro']);
+  assert.deepStrictEqual(pideCombo('los 2'), ['ambos']);
+  assert.deepStrictEqual(pideCombo('me interesa el combo de camitas'), ['camas']);
+  assert.strictEqual(pideCombo('cuánto sale el envío de la cama?'), null);
+  assert.strictEqual(pideCombo('no, la ropa no'), null);
+  assert.strictEqual(pideCombo('gracias'), null);
+});
+
+test('recibió ropa y escribe "y el de camas?" → placa de camas y pregunta', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'y el de camas?')];
+  assert.deepStrictEqual(decidir(p, 21, est('10:ropa')), { piezas: ['placa-camas', PREG], estado: '10:ropa,camas' });
+});
+
+test('recibió camas y pide "el otro" → placa de ropa', () => {
+  const p = [nuestro(10), boton(11, CAMAS), victoria(20), texto(21, 'pasame el otro')];
+  assert.deepStrictEqual(decidir(p, 21, est('10:camas')).piezas, ['placa-ropa', PREG]);
+});
+
+test('pide el mismo combo que ya recibió → nada', () => {
+  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'ropa')], 21, est('10:ropa')).nada);
+});
+
+test('responde "ropita" a la plantilla sin tocar botón → intro, placa ropa, pregunta', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), texto(11, 'ropita')], 11, {}), { piezas: ['intro', 'placa-ropa', PREG], estado: '10:ropa' });
+});
+
+test('"el otro" sin haber recibido nada → nada', () => {
+  assert.ok(decidir([nuestro(10), texto(11, 'el otro')], 11, {}).nada);
+});
+
+test('pide combo escribiendo pero Santiago escribió último → nada', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), nuestro(21, SANTIAGO, 'Cualquier cosa avisame'), texto(22, 'y camas?')];
+  assert.ok(decidir(p, 22, est('10:ropa')).nada);
+});
+
+test('texto que pide combo a un mensaje nuestro que no es la plantilla → nada', () => {
+  assert.ok(decidir([nuestro(10, SANTIAGO, 'Hola! cómo va?'), texto(11, 'ropa')], 11, {}).nada);
+});
+
+test('filtrar deja pasar pedidos de combo escritos', () => {
+  const b = o => ({ event: 'message_created', message_type: 'incoming', private: false, conversation: { id: 5 }, id: 9, ...o });
+  assert.ok(filtrar(b({ content: 'ropita' })));
+  assert.ok(filtrar(b({ content: 'y el otro?' })));
+});
+
+// ── Respuesta automática del local ──
+const { esAutomatica } = require('../logica');
+test('contestador automático a la plantilla → intro distinta, las 2 placas y cierre sin pregunta', () => {
+  const p = [nuestro(10), texto(11, '👋 ¡Hola! Gracias por comunicarte con Aura 💜 En breve te respondemos')];
+  assert.deepStrictEqual(decidir(p, 11, {}), { piezas: ['auto-intro', 'placa-ropa', 'placa-camas', 'auto-cierre'], estado: '10:auto,ropa,camas' });
+});
+test('contestador y después "Holisss" → igual va', () => {
+  const p = [nuestro(10), texto(11, 'Gracias por comunicarte con perruqueria kat. Horarios de martes a sábado'), texto(12, 'Holisss')];
+  assert.ok(decidir(p, 12, {}).piezas);
+});
+test('contestador y después una pregunta → nada', () => {
+  assert.ok(decidir([nuestro(10), texto(11, 'En breve te respondemos'), texto(12, 'cuánto sale el envío?')], 12, {}).nada);
+});
+test('contestador y botón → va el camino del botón', () => {
+  const p = [nuestro(10), texto(11, 'Gracias por comunicarte con nosotros!'), boton(12, ROPA)];
+  assert.deepStrictEqual(decidir(p, 12, {}).piezas, ['intro', 'placa-ropa', PREG]);
+});
+test('contestador después de que Victoria ya mandó → nada', () => {
+  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'Gracias por comunicarte!')], 21, est('10:ropa')).nada);
+});
+test('esAutomatica', () => {
+  assert.ok(esAutomatica('En este momento el local se encuentra cerrado Nuestro horario habitual de atención es...'));
+  assert.ok(esAutomatica('Hola! Te comunicaste con "Vet. 7 Vidas"! Te Responderé lo antes posible'));
+  assert.ok(!esAutomatica('Hola, me interesa el combo'));
+});
+test('botón + "Mostrame este también porfa" → va', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), boton(21, CAMAS), texto(22, 'Mostrame este también porfa')];
+  assert.deepStrictEqual(decidir(p, 22, est('10:ropa')).piezas, ['placa-camas', PREG]);
+});
