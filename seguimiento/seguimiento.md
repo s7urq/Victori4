@@ -24,4 +24,4 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 - 1066 · Mariela · ojo: tiene una seña de $100.000 de "Llegó para quedarse" (nov., etapa pago_informado) · avisado a Santiago
 
 ## Al 4/12 18:20
-- 933 · Diana · no contestó desde "Los chusmeo y te aviso" (14:18); leyó "Dale siii avisame!!" de Santiago · propuesto ahora: "Diana! Pudiste chusmear el combo? Mañana sábado es el último día del precio especial" / "Te armo uno?" · esperando OK
+- 933 · Diana · no contestó desde "Los chusmeo y te aviso" (14:18); leyó "Dale siii avisame!!" de Santiago · ENVIADO 18:24 (aprobado por Santiago): "Diana! Pudiste chusmear el combo? Mañana sábado es el último día del precio especial" / "Te armo uno?" · esperar respuesta; no escribirle más hoy
