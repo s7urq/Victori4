@@ -6,6 +6,8 @@ const BASE = 'https://chat.kobumascotas.com.ar/api/v1/accounts/2';
 const CRED = { id: 'kx3HBcHeBIwKp5Vt', name: 'Header Auth account' }; // token de la agente Victoria
 const RUTA = 'victoria-v1-macros';
 const ESPERA = 30; // segundos desde el último mensaje
+// Solo estos chats (para probar antes de abrirla a todos). Vacío = todos.
+const SOLO_CHATS = (process.env.SOLO_CHATS || '').split(',').filter(Boolean).map(Number);
 // Disparador "Probar": manda estas piezas al chat de prueba y le deja este estado (vacío = arranca de cero).
 const PRUEBA = {
   chat: Number(process.env.CHAT_PRUEBA || 1),
@@ -30,7 +32,7 @@ const MENSAJES = `=${BASE}/conversations/{{ $('Uno por uno').item.json.conversac
 const codigo = `import { workflow, node, trigger, splitInBatches, nextBatch, ifElse, switchCase, expr } from '@n8n/workflow-sdk';
 
 const chatwoot = trigger({ type: 'n8n-nodes-base.webhook', version: 2.1, config: { name: 'Chatwoot', parameters: { httpMethod: 'POST', path: '${RUTA}', responseMode: 'onReceived', options: {} } } });
-const filtrarN = ${code('Filtrar', solo([L.botonDeTexto, L.esSaludo, L.esSi, L.filtrar], `const r = filtrar($input.first().json.body);\nreturn r ? [{ json: r }] : [];\n`, BASICO + SIES))};
+const filtrarN = ${code('Filtrar', solo([L.botonDeTexto, L.esSaludo, L.esSi, L.filtrar], `const SOLO_CHATS = ${JSON.stringify(SOLO_CHATS)}; // vacío = todos los chats\nconst r = filtrar($input.first().json.body);\nif (r && SOLO_CHATS.length && !SOLO_CHATS.includes(r.conversation_id)) return [];\nreturn r ? [{ json: r }] : [];\n`, BASICO + SIES))};
 const esperar = ${espera('Esperar ráfaga', ESPERA)};
 const leer = ${get('Leer chat', `=${BASE}/conversations/{{ $json.conversation_id }}/messages`)};
 const leerConv = ${get('Leer conversación', `=${BASE}/conversations/{{ $('Filtrar').first().json.conversation_id }}`)};

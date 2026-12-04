@@ -33,6 +33,8 @@ placa del que tocó + placa del otro       placa ropa + placa camas
 - **Mandar, paso a paso:** cada texto y cada foto por separado, en orden;
   después de cada foto espera que WhatsApp la marque entregada (máx. 20 s).
   Completa `{{conversation.display_id}}` en el link del catálogo.
+- **Solo algunos chats:** `SOLO_CHATS=1` al construir limita a Victoria a esos
+  chats (para probar en vivo); vacío = todos.
 - **Probar:** disparador manual que manda piezas al chat de prueba
   (`CHAT_PRUEBA`, `PIEZAS_PRUEBA`, `ESTADO_PRUEBA` al construir).
 - **Marcar leído** los chats que Victoria contestó.
