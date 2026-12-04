@@ -9,3 +9,10 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 - 475 · Adrián · charla con Santiago sobre las camisas · lo sigue Santiago
 - 889 · Negro Lema · pidió el otro combo; Santiago lo contestó a mano · lo sigue Santiago
 - Contestadores automáticos (257, 793, 937, 949, 1076, 1119, 1124, 1143, 1148): Victoria les mandó auto-intro + 2 placas + auto-cierre · si alguien humano contesta, avisar
+
+## Al 4/12 14:56 (primera ronda del asistente)
+- Pendientes (último mensaje del cliente): solo 933 Diana y 1066 Mariela.
+- 933 · Diana · sigue igual ("Los chusmeo y te aviso", hace ~40 min) · propuesto seguimiento mañana 5/12 ~11 hs; texto final según la fecha del precio especial que confirme Santiago
+- 1066 · Mariela · propuesto "Jaja no pasa nada!" · esperando OK de Santiago
+- 441, 475, 889 y contestadores: no figuran como pendientes (nadie escribió de nuevo) · sin acción
+- Pendiente de Santiago: qué fecha vale para el precio especial (sáb 5/12 o dom 6/12)
