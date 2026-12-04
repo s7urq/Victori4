@@ -25,3 +25,7 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 
 ## Al 4/12 18:20
 - 933 · Diana · no contestó desde "Los chusmeo y te aviso" (14:18); leyó "Dale siii avisame!!" de Santiago · ENVIADO 18:24 (aprobado por Santiago): "Diana! Pudiste chusmear el combo? Mañana sábado es el último día del precio especial" / "Te armo uno?" · esperar respuesta; no escribirle más hoy
+
+## Al 4/12 19:10
+- 937 · Luciana Valverde (estaba en contestadores; ahora charla con Santiago) · le pasaron datos bancarios, dijo que pasaba por el banco después de las 20 y mandó una imagen (probable comprobante) hace ~45 min sin respuesta · lo sigue Santiago: avisado
+- 111 · Pablo Siarra · pedido P-1073 en curso, respondió 👍 · nada
