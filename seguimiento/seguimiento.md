@@ -19,5 +19,6 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 
 ## Al 4/12 15:00
 - Santiago confirmó: precio especial hasta el *sábado 5/12*.
-- 933 · Diana · la trabajó Santiago · sin seguimiento del asistente
-- 1066 · Mariela (ya clienta: compró camas en nov) · Santiago pidió mandarle los combos · enviando intro + placa ropa + placa camas + cierre (estado 38435:ropa,camas) · esperar respuesta; si no contesta, seguimiento mañana 5/12 ~11 hs (último día del precio)
+- 933 · Diana · Santiago le contestó "Dale siii avisame!!" (14:58) · RECORDAR seguimiento HOY 4/12 18:00 (programado): "Diana! Pudiste chusmear el combo? Mañana sábado es el último día del precio especial" / "Te armo uno?" · esperar OK de Santiago
+- 1066 · Mariela (ya clienta: compró camas en nov) · Santiago pidió mandarle los combos · ENVIADO 15:00 intro + placa ropa + placa camas + cierre, con nota privada (estado 38435:ropa,camas) · esperar respuesta; si no contesta, seguimiento mañana 5/12 ~11 hs (último día del precio)
+- 1066 · Mariela · ojo: tiene una seña de $100.000 de "Llegó para quedarse" (nov., etapa pago_informado) · avisado a Santiago
