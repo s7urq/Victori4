@@ -16,10 +16,10 @@ clientes lo que él aprobó**.
   - Fecha del precio especial: **sábado 5/12** (decidido por Santiago). La plantilla dice "domingo 6/12"
     pero la placa dice sábado y no se puede cambiar; si alguien pregunta por el domingo, consultale a Santiago.
 - **Victoria** (agente id 6 en Chatwoot, un flujo de n8n sin IA) ya contesta sola el camino feliz:
-  botón → "Dalee, te paso el detalle!" → placa del combo → "Despachamos todos los combos el lunes!" /
-  "De dónde sos? Así te digo cuándo te llegaría!" / "El precio especial dura hasta el sábado 5/12".
+  botón → "Dalee, te paso el detalle!" → placa del combo → "El precio especial dura hasta el sábado 5/12" /
+  "De dónde sos? Así te digo cuándo te llegaría!".
   (Los chats del 4/12 antes de las 16 hs recibieron "Te gustaría encargar uno?" en vez de "De dónde sos?".)
-  Cuando el cliente contesta de dónde es, le toca a Santiago: proponele el plazo de entrega para esa zona
+  Cuando el cliente contesta de dónde es, le toca a Santiago: proponele "Despachamos todos los combos el lunes!" + el plazo de entrega para esa zona
   (CABA/GBA llega en el día; el resto, preguntale a Santiago y guardalo en conocimiento.md). También contesta pedidos
   escritos cortos del otro combo ("y el de camas?") y los contestadores automáticos de los locales.
   **Todo lo que se sale de eso queda en silencio para que lo vea Santiago: eso es lo tuyo.**
