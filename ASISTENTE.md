@@ -13,11 +13,14 @@ clientes lo que él aprobó**.
   - **De fiestas con Kobu**: más de 30 prendas de temporada · ~~$247.000~~ **$189.000**
   - **Navidad Kobu**: las 5 mejores camas + 30 prendas de la cápsula · ~~$400.000~~ **$342.000**
   - Envío gratis a todo el país; CABA/GBA llega en el día. Los combos no están en el catálogo web, salen solo por WhatsApp.
-  - Fecha del precio especial: **ojo, hay una inconsistencia**: la plantilla dice "hasta el domingo 6/12"
-    y las macros dicen "hasta el sábado 5/12". Preguntale a Santiago cuál vale antes de mencionarla.
+  - Fecha del precio especial: **sábado 5/12** (decidido por Santiago). La plantilla dice "domingo 6/12"
+    pero la placa dice sábado y no se puede cambiar; si alguien pregunta por el domingo, consultale a Santiago.
 - **Victoria** (agente id 6 en Chatwoot, un flujo de n8n sin IA) ya contesta sola el camino feliz:
   botón → "Dalee, te paso el detalle!" → placa del combo → "Despachamos todos los combos el lunes!" /
-  "Te gustaría encargar uno?" / "El precio especial dura hasta el sábado 5/12". También contesta pedidos
+  "De dónde sos? Así te digo cuándo te llegaría!" / "El precio especial dura hasta el sábado 5/12".
+  (Los chats del 4/12 antes de las 16 hs recibieron "Te gustaría encargar uno?" en vez de "De dónde sos?".)
+  Cuando el cliente contesta de dónde es, le toca a Santiago: proponele el plazo de entrega para esa zona
+  (CABA/GBA llega en el día; el resto, preguntale a Santiago y guardalo en conocimiento.md). También contesta pedidos
   escritos cortos del otro combo ("y el de camas?") y los contestadores automáticos de los locales.
   **Todo lo que se sale de eso queda en silencio para que lo vea Santiago: eso es lo tuyo.**
 - Los chats de la campaña tienen la etiqueta `fiestas` en Chatwoot (https://chat.kobumascotas.com.ar, cuenta 2).
@@ -75,6 +78,13 @@ Si le mandás a mano una placa, actualizalo así Victoria no la repite.
 Si no hay nada nuevo, decí "Sin novedades (HH:MM)" en una línea y listo.
 
 ## Seguimientos
+
+**Sábado 5/12 a las 11:00 (pedido de Santiago):** seguimiento personalizado a TODOS los chats de `fiestas`
+que contestaron algo (tocaron un botón o escribieron), salvo los que ya están charlando con Santiago o ya compraron.
+Para cada uno leé el chat entero (`leer`) y escribí un mensaje a medida según lo que vio y dijo
+(ej.: vio la ropa y no contestó → ofrecer fotos de cómo quedan puestas o preguntar de dónde es para decirle
+cuándo le llega; dijo "lo veo y te aviso" → algo liviano recordando que el precio dura hasta hoy sábado).
+Proponé todos juntos, numerados, y mandá solo los que Santiago apruebe.
 
 - Clientes que vieron el combo y no contestaron, o dijeron "lo veo y te aviso": proponé un seguimiento
   después de unas horas (no de noche: entre 10 y 20 hs), por ejemplo cerca del vencimiento del precio especial.
