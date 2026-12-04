@@ -14,11 +14,10 @@ ENTRADA 1 · toca un combo                 ENTRADA 2 · toca "Ver catálogo"
  "Ver camas + ropa")                        no están en el catálogo)
 placa del que tocó + placa del otro       placa ropa + placa camas
               └──────────────┬──────────────┘
-                   pregunta-fotos ("Querés ver más fotos de lo que traen?")
-                             │ dice que sí ("si", "dale", "si porfa"...)
-                   fotos (tanda ropa + tanda camas + "Cuál te copó más?")
+                   pregunta-fotos ("Te gustaría encargar un combo? Lo despachamos el lunes!")
                              │
                    fin de Victoria: sigue Santiago
+   (con OFRECER_FOTOS = true en logica.js, un "sí" acá manda la macro fotos)
 ```
 
 - **Nunca repite:** anota en el atributo `victoria` de la conversación qué ya
@@ -46,8 +45,8 @@ placa del que tocó + placa del otro       placa ropa + placa camas
 | `catalogo` | texto con el link `kobumascotas.com.ar/catalogo?c=ch{{conversation.display_id}}` + texto del aviso |
 | `placa-ropa` | placa "De fiestas con Kobu" |
 | `placa-camas` | placa "Navidad con Kobu" |
-| `pregunta-fotos` | "Querés ver más fotos de lo que traen?" |
-| `fotos` | fotos de ropa, fotos de camas, "Cuál te copó más?" |
+| `pregunta-fotos` | "Te gustaría encargar un combo? Lo despachamos el lunes!" |
+| `fotos` | fotos de ropa, fotos de camas, "Cuál te copó más?" (hoy sin usar: `OFRECER_FOTOS = false`) |
 
 Ids actuales: `catalogo` 4, `pregunta-fotos` 5, `placa-ropa` 6, `placa-camas` 7,
 `fotos` 8. Las creó la agente Victoria por API, así que son **personales de

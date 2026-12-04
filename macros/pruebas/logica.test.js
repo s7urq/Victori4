@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { filtrar, decidir, esSaludo, esSi, botonDeTexto, pasos, entregada, guardarEstado } = require('../logica');
+const { OFRECER_FOTOS, filtrar, decidir, esSaludo, esSi, botonDeTexto, pasos, entregada, guardarEstado } = require('../logica');
 
 const SANTIAGO = { id: 2, type: 'user' }, VICTORIA = { id: 6, type: 'user' };
 const nuestro = (id, sender = SANTIAGO, content = 'Hola! Armamos 2 combos de Navidad...') => ({ id, message_type: 1, private: false, content, content_attributes: {}, sender });
@@ -62,8 +62,14 @@ test('catálogo primero y combo después → nada (ya tiene las placas)', () => 
   assert.ok(decidir(p, 21, est('catalogo,placas')).nada);
 });
 
-// ── Las fotos ──
-test('dice "sí" después de la pregunta → fotos', () => {
+// ── Las fotos (solo si OFRECER_FOTOS) ──
+test('con la pregunta de encargar: "sí" → nada, sigue Santiago', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20, 'Te gustaría encargar un combo?'), texto(21, 'Sí!')];
+  if (!OFRECER_FOTOS) assert.ok(decidir(p, 21, est('placas')).nada);
+});
+
+const conFotos = OFRECER_FOTOS ? test : test.skip;
+conFotos('dice "sí" después de la pregunta → fotos', () => {
   const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'Sí!')];
   assert.deepStrictEqual(decidir(p, 21, est('placas')), { piezas: ['fotos'], estado: 'placas,fotos' });
 });
@@ -72,7 +78,7 @@ test('"sí" cuando no le preguntamos → nada', () => {
   assert.ok(decidir([nuestro(10), texto(11, 'si')], 11, {}).nada);
 });
 
-test('"sí" otra vez después de las fotos → nada (no repite)', () => {
+conFotos('"sí" otra vez después de las fotos → nada (no repite)', () => {
   const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'si'), victoria(30, 'Cuál te copó más?'), texto(31, 'si')];
   assert.ok(decidir(p, 31, est('placas,fotos')).nada);
 });

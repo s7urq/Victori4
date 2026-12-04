@@ -21,7 +21,7 @@ const L = require('./logica');
 const solo = (fns, glue, consts = '') => `// De macros/logica.js\n${consts}${fns.map(f => f.toString()).join('\n\n')}\n\n${glue}`;
 // Lo mínimo que usan Filtrar y Pasos.
 const BASICO = `const normal = ${L.normal.toString()};\nconst palabras = ${L.palabras.toString()};\n`;
-const DECIDIR = `const VICTORIA_ID = ${L.VICTORIA_ID};\nconst ATRIBUTO = ${JSON.stringify(L.ATRIBUTO)};\nconst PIEZAS = ${JSON.stringify(L.PIEZAS)};\nconst soloTexto = ${L.soloTexto.toString()};\nconst leerEstado = ${L.leerEstado.toString()};\n`;
+const DECIDIR = `const VICTORIA_ID = ${L.VICTORIA_ID};\nconst OFRECER_FOTOS = ${L.OFRECER_FOTOS};\nconst ATRIBUTO = ${JSON.stringify(L.ATRIBUTO)};\nconst PIEZAS = ${JSON.stringify(L.PIEZAS)};\nconst soloTexto = ${L.soloTexto.toString()};\nconst leerEstado = ${L.leerEstado.toString()};\n`;
 const SIES = `const SI = ${L.SI};\nconst RELLENO = ${L.RELLENO};\n`;
 const auth = `authentication: 'genericCredentialType', genericAuthType: 'httpHeaderAuth'`;
 const cred = `credentials: { httpHeaderAuth: ${JSON.stringify(CRED)} }`;

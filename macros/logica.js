@@ -1,16 +1,19 @@
 // Victoria · combos de Navidad. Sin IA.
-// Recorre un solo camino feliz (botón → placas → "querés ver más fotos?" → sí → fotos → "cuál te copó más?").
+// Recorre un solo camino feliz (botón → placas → "te gustaría encargar un combo?" → sigue Santiago).
 // Si el chat se sale de ese camino, no contesta nada y lo ve Santiago.
 
 const VICTORIA_ID = 6; // agente Victoria en Chatwoot
 const ATRIBUTO = 'victoria'; // atributo de la conversación donde Victoria anota qué ya mandó
+// La pregunta después de las placas ahora es "Te gustaría encargar un combo?": si dice que sí, sigue
+// Santiago. Con true, un "sí" a esa pregunta manda la macro "fotos" (como era antes).
+const OFRECER_FOTOS = false;
 
 // Piezas = macros de Chatwoot, por nombre. Para cambiar lo que dicen, se editan en Chatwoot.
 const PIEZAS = {
   catalogo: 'catalogo', // link del catálogo + aviso de que los combos no están ahí
   ropa: 'placa-ropa', // placa "De fiestas con Kobu"
   camas: 'placa-camas', // placa "Navidad con Kobu"
-  pregunta: 'pregunta-fotos', // "Querés ver más fotos de lo que traen?"
+  pregunta: 'pregunta-fotos', // "Te gustaría encargar un combo? Lo despachamos el lunes!"
   fotos: 'fotos', // tanda de ropa + tanda de camas + "Cuál te copó más?"
 };
 
@@ -77,7 +80,7 @@ function decidir(payload, messageId, attrs) {
   const deVictoria = !!(nuestro.sender && nuestro.sender.id === VICTORIA_ID);
   if (yaMando.size && !deVictoria) return { nada: 'alguien del equipo escribió en el chat: Victoria ya no se mete' };
   if (!yaMando.size && deVictoria) return { nada: 'Victoria escribió pero no hay estado: no se arriesga' };
-  const esperaSi = deVictoria && yaMando.has('placas') && !yaMando.has('fotos');
+  const esperaSi = OFRECER_FOTOS && deVictoria && yaMando.has('placas') && !yaMando.has('fotos');
 
   const botones = [];
   let si = false;
@@ -140,4 +143,4 @@ function entregada(payload, msgId, desde, ahora) {
   return ['delivered', 'read', 'failed'].includes(estado) || ahora - desde > ENTREGA_MAX;
 }
 
-if (typeof module !== 'undefined') module.exports = { soloTexto, normal, palabras, SI, RELLENO, pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };
+if (typeof module !== 'undefined') module.exports = { OFRECER_FOTOS, soloTexto, normal, palabras, SI, RELLENO, pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };
