@@ -12,18 +12,19 @@ contesta nada** (lo ve Santiago).
 ENTRADA 1 · toca un combo                 ENTRADA 2 · toca "Ver catálogo"
 ("Ver ropa y accesorios" o                catalogo (link + aviso: los combos
  "Ver camas + ropa")                        no están en el catálogo)
-placa del que tocó + placa del otro       placa ropa + placa camas
+intro ("Dalee, te paso el detalle!")      placa ropa + placa camas
+placa SOLO del combo que tocó
+(las 2 si tocó las 2 en los 30 s)
               └──────────────┬──────────────┘
-                   pregunta-fotos ("Te gustaría encargar un combo? Lo despachamos el lunes!")
+   pregunta-fotos ("Te gustaría encargar un combo? Lo despachamos el lunes!")
                              │
                    fin de Victoria: sigue Santiago
-   (con OFRECER_FOTOS = true en logica.js, un "sí" acá manda la macro fotos)
 ```
 
 - **Nunca repite:** anota en el atributo `victoria` de la conversación qué ya
-  mandó (`catalogo`, `placas`, `fotos`), antes de empezar a mandar. Si toca
-  el otro combo después, no recibe nada; si toca catálogo después de un combo,
-  recibe solo el catálogo.
+  mandó, junto con el id de la plantilla (`38528:ropa,catalogo`), antes de
+  empezar a mandar. Si toca el otro combo después, recibe solo esa placa y la
+  pregunta. Si le llega una plantilla nueva, arranca de cero.
 - **Silencio** si el cliente escribe algo que no es un botón, un saludo suelto
   o un "sí" justo después de la pregunta de las fotos (una pregunta, un "no",
   un audio...), o si alguien del equipo escribió en el chat después de
@@ -42,6 +43,7 @@ placa del que tocó + placa del otro       placa ropa + placa camas
 
 | Macro | Qué tiene |
 |---|---|
+| `intro` | "Dalee, te paso el detalle!" |
 | `catalogo` | texto con el link `kobumascotas.com.ar/catalogo?c=ch{{conversation.display_id}}` + texto del aviso |
 | `placa-ropa` | placa "De fiestas con Kobu" |
 | `placa-camas` | placa "Navidad con Kobu" |

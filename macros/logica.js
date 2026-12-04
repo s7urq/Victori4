@@ -1,5 +1,6 @@
 // Victoria · combos de Navidad. Sin IA.
-// Recorre un solo camino feliz (botón → placas → "te gustaría encargar un combo?" → sigue Santiago).
+// Recorre un solo camino feliz: botón → "Dalee, te paso el detalle!" → placa del combo que tocó →
+// "Te gustaría encargar un combo?" → sigue Santiago.
 // Si el chat se sale de ese camino, no contesta nada y lo ve Santiago.
 
 const VICTORIA_ID = 6; // agente Victoria en Chatwoot
@@ -10,6 +11,7 @@ const OFRECER_FOTOS = false;
 
 // Piezas = macros de Chatwoot, por nombre. Para cambiar lo que dicen, se editan en Chatwoot.
 const PIEZAS = {
+  intro: 'intro', // "Dalee, te paso el detalle!"
   catalogo: 'catalogo', // link del catálogo + aviso de que los combos no están ahí
   ropa: 'placa-ropa', // placa "De fiestas con Kobu"
   camas: 'placa-camas', // placa "Navidad con Kobu"
@@ -62,11 +64,17 @@ function filtrar(body) {
   return { conversation_id: b.conversation.id, message_id: b.id };
 }
 
-const leerEstado = attrs => String((attrs || {})[ATRIBUTO] || '').split(',').filter(Boolean);
+// Estado guardado: "<id de la plantilla>:<lo que ya mandó>", ej. "38528:ropa,catalogo".
+// Si el cliente toca un botón de otra plantilla (una nueva), Victoria arranca de cero.
+function leerEstado(attrs) {
+  const v = String((attrs || {})[ATRIBUTO] || '');
+  const i = v.indexOf(':');
+  return i < 0 ? { ancla: '', items: [] } : { ancla: v.slice(0, i), items: v.slice(i + 1).split(',').filter(Boolean) };
+}
 
 // Decidir (30 s después): mira el chat y lo que Victoria ya mandó, y devuelve qué piezas mandar, o nada.
+// Manda solo los combos que tocó (los dos si tocó los dos). "Ver catálogo" manda el catálogo y los 2 combos.
 function decidir(payload, messageId, attrs) {
-  const yaMando = new Set(leerEstado(attrs));
   const msgs = (payload || []).filter(m => !m.private && (m.message_type === 0 || m.message_type === 1)).sort((a, b) => a.id - b.id);
   const entrantes = msgs.filter(m => m.message_type === 0);
   const ultimo = entrantes[entrantes.length - 1];
@@ -77,10 +85,15 @@ function decidir(payload, messageId, attrs) {
   const tanda = msgs.slice(i + 1);
   if (!tanda.length) return { nada: 'ya le contestaron' };
   if (!nuestro) return { nada: 'no hay un mensaje nuestro antes' };
+
+  const guardado = leerEstado(attrs);
+  const tocados = tanda.filter(boton);
+  const ancla = tocados.length ? String(tocados[tocados.length - 1].content_attributes.in_reply_to) : guardado.ancla;
+  const yaMando = new Set(ancla === guardado.ancla ? guardado.items : []);
   const deVictoria = !!(nuestro.sender && nuestro.sender.id === VICTORIA_ID);
   if (yaMando.size && !deVictoria) return { nada: 'alguien del equipo escribió en el chat: Victoria ya no se mete' };
   if (!yaMando.size && deVictoria) return { nada: 'Victoria escribió pero no hay estado: no se arriesga' };
-  const esperaSi = OFRECER_FOTOS && deVictoria && yaMando.has('placas') && !yaMando.has('fotos');
+  const esperaSi = OFRECER_FOTOS && deVictoria && (yaMando.has('ropa') || yaMando.has('camas')) && !yaMando.has('fotos');
 
   const botones = [];
   let si = false;
@@ -95,15 +108,19 @@ function decidir(payload, messageId, attrs) {
 
   const piezas = [];
   const nuevo = new Set(yaMando);
-  if (botones.includes('cat') && !nuevo.has('catalogo')) { piezas.push(PIEZAS.catalogo); nuevo.add('catalogo'); }
-  if (botones.length && !nuevo.has('placas')) {
-    const primero = botones.find(b => b !== 'cat') || 'ropa';
-    piezas.push(PIEZAS[primero], PIEZAS[primero === 'ropa' ? 'camas' : 'ropa'], PIEZAS.pregunta);
-    nuevo.add('placas');
+  const cat = botones.includes('cat');
+  const combos = [...new Set(botones.filter(b => b !== 'cat'))];
+  if (cat) for (const c of ['ropa', 'camas']) if (!combos.includes(c)) combos.push(c);
+  if (cat && !nuevo.has('catalogo')) { piezas.push(PIEZAS.catalogo); nuevo.add('catalogo'); }
+  const faltan = combos.filter(c => !nuevo.has(c));
+  if (faltan.length) {
+    if (!cat && !nuevo.has('ropa') && !nuevo.has('camas')) piezas.push(PIEZAS.intro);
+    for (const c of faltan) { piezas.push(PIEZAS[c]); nuevo.add(c); }
+    piezas.push(PIEZAS.pregunta);
   }
   if (si && !nuevo.has('fotos')) { piezas.push(PIEZAS.fotos); nuevo.add('fotos'); }
   if (!piezas.length) return { nada: 'ya tiene todo lo que pidió' };
-  return { piezas, estado: [...nuevo].join(',') };
+  return { piezas, estado: `${ancla}:${[...nuevo].join(',')}` };
 }
 
 // Atributos de la conversación con el estado nuevo, sin pisar los que ya tenga.

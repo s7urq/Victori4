@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { OFRECER_FOTOS, filtrar, decidir, esSaludo, esSi, botonDeTexto, pasos, entregada, guardarEstado } = require('../logica');
+const { filtrar, decidir, esSaludo, esSi, botonDeTexto, pasos, entregada, guardarEstado } = require('../logica');
 
 const SANTIAGO = { id: 2, type: 'user' }, VICTORIA = { id: 6, type: 'user' };
 const nuestro = (id, sender = SANTIAGO, content = 'Hola! Armamos 2 combos de Navidad...') => ({ id, message_type: 1, private: false, content, content_attributes: {}, sender });
@@ -11,8 +11,6 @@ const audio = id => ({ id, message_type: 0, private: false, content: null, conte
 const est = s => ({ victoria: s });
 
 const ROPA = 'Ver ropa y accesorios', CAMAS = 'Ver camas + ropa', CAT = 'Ver catálogo';
-const PLACAS_ROPA = ['placa-ropa', 'placa-camas', 'pregunta-fotos'];
-const PLACAS_CAMAS = ['placa-camas', 'placa-ropa', 'pregunta-fotos'];
 
 test('botones de la plantilla', () => {
   assert.strictEqual(botonDeTexto(ROPA), 'ropa');
@@ -21,101 +19,89 @@ test('botones de la plantilla', () => {
   assert.strictEqual(botonDeTexto('Hola! Quiero saber de las camas que tienen para perros grandes'), null);
 });
 
-// ── Entrada 1: combos ──
-test('toca ropa → placa ropa, placa camas, pregunta', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), boton(11, ROPA)], 11, {}), { piezas: PLACAS_ROPA, estado: 'placas' });
+// ── Entrada 1: combos (solo lo que tocó) ──
+const INTRO = 'intro', PREG = 'pregunta-fotos';
+test('toca ropa → intro, placa ropa, pregunta', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, ROPA)], 11, {}), { piezas: [INTRO, 'placa-ropa', PREG], estado: '10:ropa' });
 });
 
-test('toca camas → placa camas primero', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAMAS)], 11, {}).piezas, PLACAS_CAMAS);
+test('toca camas → intro, placa camas, pregunta', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAMAS)], 11, {}).piezas, [INTRO, 'placa-camas', PREG]);
 });
 
-test('toca los dos combos juntos → placas una sola vez, en el orden en que tocó', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAMAS), boton(12, ROPA)], 12, {}).piezas, PLACAS_CAMAS);
+test('toca los dos en los 30 s → las 2 placas, en el orden en que tocó, una sola intro y una pregunta', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAMAS), boton(12, ROPA)], 12, {}), { piezas: [INTRO, 'placa-camas', 'placa-ropa', PREG], estado: '10:camas,ropa' });
 });
 
-test('tocó un combo, ya recibió las placas, toca el otro → nada (ya lo tiene)', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20, 'placa'), victoria(21), boton(22, CAMAS)];
-  assert.ok(decidir(p, 22, est('placas')).nada);
+test('toca el mismo botón dos veces → una sola placa', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, ROPA), boton(12, ROPA)], 12, {}).piezas, [INTRO, 'placa-ropa', PREG]);
+});
+
+test('tocó ropa, recibió todo, toca camas después → solo la placa de camas y la pregunta', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20, 'Te gustaría encargar un combo?'), boton(22, CAMAS)];
+  assert.deepStrictEqual(decidir(p, 22, est('10:ropa')), { piezas: ['placa-camas', PREG], estado: '10:ropa,camas' });
+});
+
+test('toca otra vez el mismo combo después → nada (no repite)', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), boton(22, ROPA)];
+  assert.ok(decidir(p, 22, est('10:ropa')).nada);
 });
 
 test('si toca dos botones seguidos, el primero no decide: decide el último', () => {
   assert.ok(decidir([nuestro(10), boton(11, ROPA), boton(12, CAMAS)], 11, {}).nada);
 });
 
+test('plantilla nueva (otro mensaje nuestro) → arranca de cero aunque haya estado viejo', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), nuestro(30), boton(31, ROPA, 30)];
+  assert.deepStrictEqual(decidir(p, 31, est('10:ropa')), { piezas: [INTRO, 'placa-ropa', PREG], estado: '30:ropa' });
+});
+
+test('estado con el formato viejo ("placas") → arranca de cero con la plantilla nueva', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, ROPA)], 11, est('placas')).piezas, [INTRO, 'placa-ropa', PREG]);
+});
+
 // ── Entrada 2: catálogo ──
-test('toca catálogo → catálogo (con aviso) + placas + pregunta', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAT)], 11, {}), { piezas: ['catalogo', ...PLACAS_ROPA], estado: 'catalogo,placas' });
+test('toca catálogo → catálogo (con aviso) + las 2 placas + pregunta, sin intro', () => {
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAT)], 11, {}), { piezas: ['catalogo', 'placa-ropa', 'placa-camas', PREG], estado: '10:catalogo,ropa,camas' });
 });
 
 test('catálogo + camas juntos → catálogo, y las placas empiezan por camas', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAT), boton(12, CAMAS)], 12, {}).piezas, ['catalogo', ...PLACAS_CAMAS]);
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, CAT), boton(12, CAMAS)], 12, {}).piezas, ['catalogo', 'placa-camas', 'placa-ropa', PREG]);
 });
 
-test('combo primero y catálogo después → solo el catálogo', () => {
+test('ropa primero y catálogo después → catálogo + la placa que falta + pregunta', () => {
   const p = [nuestro(10), boton(11, ROPA), victoria(20), boton(21, CAT)];
-  assert.deepStrictEqual(decidir(p, 21, est('placas')), { piezas: ['catalogo'], estado: 'placas,catalogo' });
+  assert.deepStrictEqual(decidir(p, 21, est('10:ropa')), { piezas: ['catalogo', 'placa-camas', PREG], estado: '10:ropa,catalogo,camas' });
 });
 
 test('catálogo primero y combo después → nada (ya tiene las placas)', () => {
   const p = [nuestro(10), boton(11, CAT), victoria(20), boton(21, ROPA)];
-  assert.ok(decidir(p, 21, est('catalogo,placas')).nada);
+  assert.ok(decidir(p, 21, est('10:catalogo,ropa,camas')).nada);
 });
 
-// ── Las fotos (solo si OFRECER_FOTOS) ──
-test('con la pregunta de encargar: "sí" → nada, sigue Santiago', () => {
+// ── Después de la pregunta: sigue Santiago ──
+test('contesta "sí" a la pregunta de encargar → nada, sigue Santiago', () => {
   const p = [nuestro(10), boton(11, ROPA), victoria(20, 'Te gustaría encargar un combo?'), texto(21, 'Sí!')];
-  if (!OFRECER_FOTOS) assert.ok(decidir(p, 21, est('placas')).nada);
-});
-
-const conFotos = OFRECER_FOTOS ? test : test.skip;
-conFotos('dice "sí" después de la pregunta → fotos', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'Sí!')];
-  assert.deepStrictEqual(decidir(p, 21, est('placas')), { piezas: ['fotos'], estado: 'placas,fotos' });
-});
-
-test('"sí" cuando no le preguntamos → nada', () => {
-  assert.ok(decidir([nuestro(10), texto(11, 'si')], 11, {}).nada);
-});
-
-conFotos('"sí" otra vez después de las fotos → nada (no repite)', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'si'), victoria(30, 'Cuál te copó más?'), texto(31, 'si')];
-  assert.ok(decidir(p, 31, est('placas,fotos')).nada);
-});
-
-test('contesta "cuál te copó más?" → nada (sigue Santiago)', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'si'), victoria(30, 'Cuál te copó más?'), texto(31, 'el de camas')];
-  assert.ok(decidir(p, 31, est('placas,fotos')).nada);
-});
-
-test('después de las fotos toca catálogo → catálogo', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'si'), victoria(30, 'Cuál te copó más?'), boton(31, CAT)];
-  assert.deepStrictEqual(decidir(p, 31, est('placas,fotos')).piezas, ['catalogo']);
+  assert.ok(decidir(p, 21, est('10:ropa')).nada);
 });
 
 // ── Fuera del camino: silencio ──
-test('pregunta algo en vez de decir sí → nada', () => {
-  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'cuánto sale el envío?')], 21, est('placas')).nada);
+test('pregunta algo → nada', () => {
+  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'cuánto sale el envío?')], 21, est('10:ropa')).nada);
 });
 
-test('pregunta algo y después dice sí → nada (ya se salió)', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'hacen factura?'), texto(22, 'si')];
-  assert.ok(decidir(p, 22, est('placas')).nada);
-});
-
-test('dice "no" → nada', () => {
-  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'no, gracias')], 21, est('placas')).nada);
+test('pregunta algo y después toca otro botón → nada (ya se salió)', () => {
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), texto(21, 'hacen factura?'), boton(22, CAMAS)];
+  assert.ok(decidir(p, 22, est('10:ropa')).nada);
 });
 
 test('manda un audio → nada', () => {
-  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), audio(21), texto(22, 'si')], 22, est('placas')).nada);
+  assert.ok(decidir([nuestro(10), boton(11, ROPA), victoria(20), audio(21), boton(22, CAMAS)], 22, est('10:ropa')).nada);
 });
 
 test('Santiago escribió después de Victoria → Victoria ya no se mete', () => {
-  const p = [nuestro(10), boton(11, ROPA), victoria(20), nuestro(21, SANTIAGO, 'Hola! cualquier duda me decís'), texto(22, 'si')];
-  assert.ok(decidir(p, 22, est('placas')).nada);
-  const p2 = [...p.slice(0, 4), boton(22, CAT)];
-  assert.ok(decidir(p2, 22, est('placas')).nada);
+  const p = [nuestro(10), boton(11, ROPA), victoria(20), nuestro(21, SANTIAGO, 'Hola! cualquier duda me decís'), boton(22, CAMAS)];
+  assert.ok(decidir(p, 22, est('10:ropa')).nada);
 });
 
 test('botón y después escribió algo → nada', () => {
@@ -128,16 +114,16 @@ test('escribió "ver catálogo" a mano (no es botón) → nada', () => {
 
 test('las notas privadas no cuentan', () => {
   const p = [nuestro(10), { ...texto(11, 'nota'), message_type: 1, private: true, sender: SANTIAGO }, boton(12, ROPA)];
-  assert.deepStrictEqual(decidir(p, 12, {}).piezas, PLACAS_ROPA);
+  assert.deepStrictEqual(decidir(p, 12, {}).piezas, [INTRO, 'placa-ropa', PREG]);
 });
 
 // ── Saludos ──
 test('"Hola!" y el botón → igual va', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), texto(11, 'Hola!'), boton(12, CAMAS)], 12, {}).piezas, PLACAS_CAMAS);
+  assert.deepStrictEqual(decidir([nuestro(10), texto(11, 'Hola!'), boton(12, CAMAS)], 12, {}).piezas, [INTRO, 'placa-camas', PREG]);
 });
 
 test('botón y después "buenas" → igual va', () => {
-  assert.deepStrictEqual(decidir([nuestro(10), boton(11, ROPA), texto(12, 'Buenas!! 😊')], 12, {}).piezas, PLACAS_ROPA);
+  assert.deepStrictEqual(decidir([nuestro(10), boton(11, ROPA), texto(12, 'Buenas!! 😊')], 12, {}).piezas, [INTRO, 'placa-ropa', PREG]);
 });
 
 test('solo saluda, sin botón → nada', () => {
