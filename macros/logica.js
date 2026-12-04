@@ -14,7 +14,7 @@ const PIEZAS = {
   fotos: 'fotos', // tanda de ropa + tanda de camas + "Cuál te copó más?"
 };
 
-const normal = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+const normal = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const palabras = s => normal(s).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ¿Qué botón es este texto? "Ver catálogo" → cat; "Ver camas + ropa" → camas; "Ver ropa y accesorios" → ropa.
@@ -140,4 +140,4 @@ function entregada(payload, msgId, desde, ahora) {
   return ['delivered', 'read', 'failed'].includes(estado) || ahora - desde > ENTREGA_MAX;
 }
 
-if (typeof module !== 'undefined') module.exports = { pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };
+if (typeof module !== 'undefined') module.exports = { soloTexto, normal, palabras, SI, RELLENO, pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };

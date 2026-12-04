@@ -47,6 +47,10 @@ placa del que tocó + placa del otro       placa ropa + placa camas
 | `pregunta-fotos` | "Querés ver más fotos de lo que traen?" |
 | `fotos` | fotos de ropa, fotos de camas, "Cuál te copó más?" |
 
+Ids actuales: `catalogo` 4, `pregunta-fotos` 5, `placa-ropa` 6, `placa-camas` 7,
+`fotos` 8. Las creó la agente Victoria por API, así que son **personales de
+Victoria** (una agente no puede crear macros globales).
+
 Se buscan por nombre: si se borran y se rehacen con el mismo nombre, sigue
 andando. Para cambiar lo que dicen, se editan en Chatwoot. Si falta alguna,
 Victoria no manda nada en ese chat.
@@ -60,8 +64,11 @@ Victoria no manda nada en ese chat.
 
 ### En n8n y Chatwoot
 
+- Workflow **"Victoria v1 · navidad"** (`mBu2S8Xj72z6zLBt`): la versión de
+  combos de Navidad, creada el 04/12/2026 **sin publicar** (usa el mismo webhook;
+  para activarla, despublicar la anterior y publicar esta).
 - Workflow **"Victoria v1 · macros"** (`EUrTUeEsoM0uABjH`), **publicado el
-  27/11/2026**. Webhook `https://n8n.kobumascotas.com.ar/webhook/victoria-v1-macros`,
+  27/11/2026** (versión vieja, catálogo/combo de Black Friday). Webhook `https://n8n.kobumascotas.com.ar/webhook/victoria-v1-macros`,
   registrado en Chatwoot como webhook id 3 (`victoria-v1-macros`, solo
   `message_created`).
 - Para apagarla: despublicar el workflow en n8n. No hace falta tocar Chatwoot.
