@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__7a4017af-1f17-414b-9453-5db61be24650__execute_workflow",
+      "mcp__7a4017af-1f17-414b-9453-5db61be24650__get_workflow_execution",
+      "mcp__7a4017af-1f17-414b-9453-5db61be24650__search_workflow_executions",
+      "mcp__7a4017af-1f17-414b-9453-5db61be24650__get_workflow_details",
+      "mcp__n8n__execute_workflow",
+      "mcp__n8n__get_workflow_execution",
+      "mcp__n8n__search_workflow_executions",
+      "mcp__n8n__get_workflow_details"
+    ]
+  }
+}
