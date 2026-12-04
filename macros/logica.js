@@ -1,24 +1,45 @@
-// Victoria v1: responde con una macro de Chatwoot cuando el cliente toca un botón de una plantilla.
-// Sin IA. Si no es exactamente eso, no hace nada.
+// Victoria · combos de Navidad. Sin IA.
+// Recorre un solo camino feliz (botón → placas → "querés ver más fotos?" → sí → fotos → "cuál te copó más?").
+// Si el chat se sale de ese camino, no contesta nada y lo ve Santiago.
 
 const VICTORIA_ID = 6; // agente Victoria en Chatwoot
-const MACROS = { cat: 3, combo: 1 }; // ids de las macros "cat" y "combo" en Chatwoot
+const ATRIBUTO = 'victoria'; // atributo de la conversación donde Victoria anota qué ya mandó
+
+// Piezas = macros de Chatwoot, por nombre. Para cambiar lo que dicen, se editan en Chatwoot.
+const PIEZAS = {
+  catalogo: 'catalogo', // link del catálogo + aviso de que los combos no están ahí
+  ropa: 'placa-ropa', // placa "De fiestas con Kobu"
+  camas: 'placa-camas', // placa "Navidad con Kobu"
+  pregunta: 'pregunta-fotos', // "Querés ver más fotos de lo que traen?"
+  fotos: 'fotos', // tanda de ropa + tanda de camas + "Cuál te copó más?"
+};
 
 const normal = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+const palabras = s => normal(s).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
-// ¿Qué botón es este texto? "Ver catálogo" → cat; "Quiero el combo", "Ver combo de 15 camas" → combo.
+// ¿Qué botón es este texto? "Ver catálogo" → cat; "Ver camas + ropa" → camas; "Ver ropa y accesorios" → ropa.
 function botonDeTexto(texto) {
   const t = normal(texto);
   if (!t || t.length > 40) return null;
   if (t.includes('catalogo')) return 'cat';
-  if (t.includes('combo')) return 'combo';
+  if (t.includes('cama')) return 'camas';
+  if (t.includes('ropa')) return 'ropa';
   return null;
 }
 
-// Un saludo suelto ("hola", "buenas", "buen día"...) no cambia nada: no frena la macro.
+// Un saludo suelto ("hola", "buenas", "buen día"...) no cambia nada.
 function esSaludo(texto) {
-  const t = normal(texto).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  return /^(hola+|holis|buenas+|buen dia|buenos dias|buenas tardes|buenas noches)( (hola+|buenas+|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas))*$/.test(t);
+  return /^(hola+|holis|buenas+|buen dia|buenos dias|buenas tardes|buenas noches)( (hola+|buenas+|buen dia|buenos dias|buenas tardes|buenas noches|que tal|como estas))*$/.test(palabras(texto));
+}
+
+// ¿Dijo que sí? Solo frases cortas hechas de estas palabras, y al menos una tiene que ser un sí.
+const SI = /^(s+i+|dale+|quiero|ok|oka|okey|obvio|claro|fotos|mostrame|mandame|pasame|porfa|bueno|genial|perfecto|interesa|deuna)$/;
+const RELLENO = /^(si|me|ver|las|la|unas|mas|por|favor|de|una|gracias|graciass|please|plis|y|a|ver)$/;
+function esSi(texto) {
+  const t = palabras(texto).replace(/\bde una\b/g, 'deuna');
+  if (!t || t.length > 40) return false;
+  const ps = t.split(' ');
+  return ps.some(p => SI.test(p)) && ps.every(p => SI.test(p) || RELLENO.test(p));
 }
 
 // Un botón de plantilla llega como mensaje del cliente que responde a uno nuestro (in_reply_to).
@@ -28,16 +49,21 @@ function boton(m) {
   return botonDeTexto(m.content);
 }
 
-// Filtrar (al llegar el aviso de Chatwoot): solo los mensajes que parecen botón (o un saludo) esperan los 30 segundos.
+const soloTexto = m => m.message_type === 0 && !(m.attachments || []).length;
+
+// Filtrar (al llegar el aviso de Chatwoot): solo esperan los 30 s los mensajes que pueden ser parte del camino.
 function filtrar(body) {
   const b = body || {};
   if (b.event !== 'message_created' || b.message_type !== 'incoming' || b.private || !b.conversation) return null;
-  if (!botonDeTexto(b.content) && !esSaludo(b.content)) return null;
+  if (!botonDeTexto(b.content) && !esSaludo(b.content) && !esSi(b.content)) return null;
   return { conversation_id: b.conversation.id, message_id: b.id };
 }
 
-// Decidir (30 segundos después): mira el chat y elige la macro, o nada.
-function decidir(payload, messageId) {
+const leerEstado = attrs => String((attrs || {})[ATRIBUTO] || '').split(',').filter(Boolean);
+
+// Decidir (30 s después): mira el chat y lo que Victoria ya mandó, y devuelve qué piezas mandar, o nada.
+function decidir(payload, messageId, attrs) {
+  const yaMando = new Set(leerEstado(attrs));
   const msgs = (payload || []).filter(m => !m.private && (m.message_type === 0 || m.message_type === 1)).sort((a, b) => a.id - b.id);
   const entrantes = msgs.filter(m => m.message_type === 0);
   const ultimo = entrantes[entrantes.length - 1];
@@ -48,26 +74,60 @@ function decidir(payload, messageId) {
   const tanda = msgs.slice(i + 1);
   if (!tanda.length) return { nada: 'ya le contestaron' };
   if (!nuestro) return { nada: 'no hay un mensaje nuestro antes' };
-  if (nuestro.sender && nuestro.sender.id === VICTORIA_ID) return { nada: 'Victoria ya contestó antes' };
-  const sinSaludos = tanda.filter(m => !(m.message_type === 0 && !(m.attachments || []).length && esSaludo(m.content)));
-  if (!sinSaludos.length) return { nada: 'solo saludó' };
-  const botones = sinSaludos.map(boton);
-  if (botones.some(x => !x)) return { nada: 'el cliente escribió algo que no es un botón' };
-  const macro = botones.includes('cat') ? 'cat' : 'combo';
-  return { macro, macro_id: MACROS[macro] };
+  const deVictoria = !!(nuestro.sender && nuestro.sender.id === VICTORIA_ID);
+  if (yaMando.size && !deVictoria) return { nada: 'alguien del equipo escribió en el chat: Victoria ya no se mete' };
+  if (!yaMando.size && deVictoria) return { nada: 'Victoria escribió pero no hay estado: no se arriesga' };
+  const esperaSi = deVictoria && yaMando.has('placas') && !yaMando.has('fotos');
+
+  const botones = [];
+  let si = false;
+  for (const m of tanda) {
+    const b = boton(m);
+    if (b) botones.push(b);
+    else if (soloTexto(m) && esSaludo(m.content)) continue;
+    else if (esperaSi && soloTexto(m) && esSi(m.content)) si = true;
+    else return { nada: 'el cliente escribió algo fuera del camino' };
+  }
+  if (!botones.length && !si) return { nada: 'solo saludó' };
+
+  const piezas = [];
+  const nuevo = new Set(yaMando);
+  if (botones.includes('cat') && !nuevo.has('catalogo')) { piezas.push(PIEZAS.catalogo); nuevo.add('catalogo'); }
+  if (botones.length && !nuevo.has('placas')) {
+    const primero = botones.find(b => b !== 'cat') || 'ropa';
+    piezas.push(PIEZAS[primero], PIEZAS[primero === 'ropa' ? 'camas' : 'ropa'], PIEZAS.pregunta);
+    nuevo.add('placas');
+  }
+  if (si && !nuevo.has('fotos')) { piezas.push(PIEZAS.fotos); nuevo.add('fotos'); }
+  if (!piezas.length) return { nada: 'ya tiene todo lo que pidió' };
+  return { piezas, estado: [...nuevo].join(',') };
 }
 
-// Pasos de la macro, uno por uno: Victoria manda cada texto y cada foto por separado y, después de
-// cada foto, espera a que WhatsApp la entregue (si no, el texto que sigue puede llegar antes).
-// Solo se usan "mandar mensaje" y "mandar adjunto"; el resto de las acciones de la macro no se hacen.
-function pasos(macro, conversacion) {
-  const m = (macro && macro.payload) || macro || {};
-  const archivos = Object.fromEntries((m.files || []).map(f => [String(f.blob_id), f]));
+// Atributos de la conversación con el estado nuevo, sin pisar los que ya tenga.
+function guardarEstado(attrs, estado) {
+  return { ...(attrs || {}), [ATRIBUTO]: estado };
+}
+
+// Pasos, uno por uno: cada texto y cada foto de cada pieza, en orden. Solo "mandar mensaje" y
+// "mandar adjunto"; el resto de las acciones de la macro no se hacen.
+// Completa {{conversation.display_id}} (Chatwoot lo hace solo cuando la macro se corre a mano) y
+// limpia las "\" de salto de línea que deja el editor de Chatwoot.
+function pasos(macros, piezas, conversacion) {
+  const lista = (macros && macros.payload) || macros || [];
+  const porNombre = Object.fromEntries(lista.map(m => [normal(m.name), m]));
   const out = [];
-  for (const a of m.actions || []) {
-    const p = (a.action_params || [])[0];
-    if (a.action_name === 'send_message' && p) out.push({ tipo: 'texto', texto: String(p), conversacion });
-    if (a.action_name === 'send_attachment' && archivos[String(p)]) out.push({ tipo: 'foto', url: archivos[String(p)].file_url, nombre: archivos[String(p)].filename, conversacion });
+  for (const nombre of piezas) {
+    const m = porNombre[normal(nombre)];
+    if (!m) throw new Error(`Falta la macro "${nombre}" en Chatwoot`);
+    const archivos = Object.fromEntries((m.files || []).map(f => [String(f.blob_id), f]));
+    for (const a of m.actions || []) {
+      const p = (a.action_params || [])[0];
+      if (a.action_name === 'send_message' && p) {
+        const texto = String(p).replace(/\\\n/g, '\n').replace(/\{\{\s*conversation\.display_id\s*\}\}/g, String(conversacion));
+        out.push({ tipo: 'texto', texto, conversacion });
+      }
+      if (a.action_name === 'send_attachment' && archivos[String(p)]) out.push({ tipo: 'foto', url: archivos[String(p)].file_url, nombre: archivos[String(p)].filename, conversacion });
+    }
   }
   return out;
 }
@@ -80,4 +140,4 @@ function entregada(payload, msgId, desde, ahora) {
   return ['delivered', 'read', 'failed'].includes(estado) || ahora - desde > ENTREGA_MAX;
 }
 
-if (typeof module !== 'undefined') module.exports = { pasos, entregada, ENTREGA_MAX, esSaludo, botonDeTexto, boton, filtrar, decidir, MACROS, VICTORIA_ID };
+if (typeof module !== 'undefined') module.exports = { pasos, entregada, ENTREGA_MAX, esSaludo, esSi, botonDeTexto, boton, filtrar, decidir, guardarEstado, leerEstado, PIEZAS, VICTORIA_ID, ATRIBUTO };

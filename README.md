@@ -3,47 +3,53 @@
 Automatización del WhatsApp de Kobu Mascotas sobre Chatwoot + n8n.
 Se arma de cero, de a una pieza por vez.
 
-## v1 · macros (`macros/`)
+## v1 · macros (`macros/`) · combos de Navidad
 
-Sin IA. Hace una sola cosa:
+Sin IA. Recorre un solo camino feliz y, si el chat se sale de ahí, **no
+contesta nada** (lo ve Santiago).
 
-> Si el cliente toca un botón de una plantilla, Victoria le contesta con la
-> macro de Chatwoot que corresponde. Si no es eso, no hace nada.
+```
+ENTRADA 1 · toca un combo                 ENTRADA 2 · toca "Ver catálogo"
+("Ver ropa y accesorios" o                catalogo (link + aviso: los combos
+ "Ver camas + ropa")                        no están en el catálogo)
+placa del que tocó + placa del otro       placa ropa + placa camas
+              └──────────────┬──────────────┘
+                   pregunta-fotos ("Querés ver más fotos de lo que traen?")
+                             │ dice que sí ("si", "dale", "si porfa"...)
+                   fotos (tanda ropa + tanda camas + "Cuál te copó más?")
+                             │
+                   fin de Victoria: sigue Santiago
+```
 
-| El cliente toca | Victoria corre la macro |
+- **Nunca repite:** anota en el atributo `victoria` de la conversación qué ya
+  mandó (`catalogo`, `placas`, `fotos`), antes de empezar a mandar. Si toca
+  el otro combo después, no recibe nada; si toca catálogo después de un combo,
+  recibe solo el catálogo.
+- **Silencio** si el cliente escribe algo que no es un botón, un saludo suelto
+  o un "sí" justo después de la pregunta de las fotos (una pregunta, un "no",
+  un audio...), o si alguien del equipo escribió en el chat después de
+  Victoria. Queda con su contador de no leídos.
+- **Esperar 30 s** después de cada mensaje y decidir con el último.
+- **Mandar, paso a paso:** cada texto y cada foto por separado, en orden;
+  después de cada foto espera que WhatsApp la marque entregada (máx. 20 s).
+  Completa `{{conversation.display_id}}` en el link del catálogo.
+- **Probar:** disparador manual que manda piezas al chat de prueba
+  (`CHAT_PRUEBA`, `PIEZAS_PRUEBA`, `ESTADO_PRUEBA` al construir).
+- **Marcar leído** los chats que Victoria contestó.
+
+### Macros de Chatwoot (por nombre)
+
+| Macro | Qué tiene |
 |---|---|
-| un botón que dice "catálogo" (ej. *Ver catálogo*) | **cat** |
-| un botón que dice "combo" (ej. *Quiero el combo*, *Ver combo de 15 camas*) | **combo** |
-| los dos | **cat** (ya trae el combo) |
+| `catalogo` | texto con el link `kobumascotas.com.ar/catalogo?c=ch{{conversation.display_id}}` + texto del aviso |
+| `placa-ropa` | placa "De fiestas con Kobu" |
+| `placa-camas` | placa "Navidad con Kobu" |
+| `pregunta-fotos` | "Querés ver más fotos de lo que traen?" |
+| `fotos` | fotos de ropa, fotos de camas, "Cuál te copó más?" |
 
-Cómo funciona:
-
-```
-Chatwoot → Filtrar → Esperar 30 s → Leer chat → Decidir → Leer macro → Pasos → (uno por uno: texto | foto + esperar entrega) → Marcar leído
-```
-
-- **Filtrar:** solo pasan los mensajes del cliente que parecen botón. Todo lo
-  demás se descarta al instante.
-- **Esperar 30 s:** junta lo que el cliente mande en ese rato.
-- **Decidir:** contesta solo si, pasados los 30 s:
-  - el último mensaje del chat es el botón (si escribió algo después, nada);
-  - todo lo que mandó desde nuestro último mensaje son botones (si escribió
-    texto, nada). Un saludo suelto ("hola", "buenas", "buen día") no cuenta:
-    "Hola!" + botón igual recibe la macro;
-  - nuestro último mensaje no es de Victoria (no repite).
-- **Mandar la macro, paso a paso:** lee la macro de Chatwoot y manda cada
-  texto y cada foto por separado, en orden. Después de cada foto espera a que
-  WhatsApp la marque entregada (máximo 20 s) antes de seguir; si no, el texto
-  que sigue puede llegarle al cliente antes que la foto. Solo usa las acciones
-  "mandar mensaje" y "mandar adjunto" de la macro. Para cambiar lo que dice, se
-  edita la macro en Chatwoot; no hay que tocar n8n.
-- **Probar:** el workflow tiene un disparador "Probar" (solo a mano) que manda
-  la macro elegida a un chat de prueba (`CHAT_PRUEBA` y `MACRO_PRUEBA` al
-  construir).
-- **Marcar leído:** el chat queda sin no leídos. Los que Victoria no contestó
-  siguen con su contador para que los vea Santiago.
-
-No asigna, no etiqueta, no toma ni pasa chats.
+Se buscan por nombre: si se borran y se rehacen con el mismo nombre, sigue
+andando. Para cambiar lo que dicen, se editan en Chatwoot. Si falta alguna,
+Victoria no manda nada en ese chat.
 
 ### Archivos
 
@@ -60,8 +66,6 @@ No asigna, no etiqueta, no toma ni pasa chats.
   `message_created`).
 - Para apagarla: despublicar el workflow en n8n. No hace falta tocar Chatwoot.
 - Usa la credencial del token de la agente Victoria (header `api-access-token`).
-- Macros de Chatwoot: `combo` (id 1) y `cat` (id 3). Si se borran y se
-  rehacen, cambian los ids: actualizar `MACROS` en `logica.js`.
 
 ## Legado
 
