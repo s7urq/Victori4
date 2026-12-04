@@ -51,7 +51,9 @@ placa SOLO del combo que tocó
 | `fotos` | fotos de ropa, fotos de camas, "Cuál te copó más?" (hoy sin usar: `OFRECER_FOTOS = false`) |
 
 Ids actuales: `catalogo` 4, `pregunta-fotos` 5, `placa-ropa` 6, `placa-camas` 7,
-`fotos` 8. Las creó la agente Victoria por API, así que son **personales de
+`fotos` 8, `intro` 9. `pregunta-fotos` hoy son 3 mensajes: "El precio especial
+dura hasta el sábado 5/12" / "Despachamos todos los combos el lunes!" / "Te
+gustaría encargar uno?". Las creó la agente Victoria por API, así que son **personales de
 Victoria** (una agente no puede crear macros globales).
 
 Se buscan por nombre: si se borran y se rehacen con el mismo nombre, sigue
@@ -67,11 +69,14 @@ Victoria no manda nada en ese chat.
 
 ### En n8n y Chatwoot
 
-- Workflow **"Victoria v1 · navidad"** (`mBu2S8Xj72z6zLBt`): la versión de
-  combos de Navidad, creada el 04/12/2026 **sin publicar** (usa el mismo webhook;
-  para activarla, despublicar la anterior y publicar esta).
-- Workflow **"Victoria v1 · macros"** (`EUrTUeEsoM0uABjH`), **publicado el
-  27/11/2026** (versión vieja, catálogo/combo de Black Friday). Webhook `https://n8n.kobumascotas.com.ar/webhook/victoria-v1-macros`,
+- Workflow **"Victoria v1 · navidad"** (`mBu2S8Xj72z6zLBt`), **publicado el
+  04/12/2026 para todos los chats**. El 04/12 se les contestó también a los 10
+  chats que habían tocado un botón antes de publicarla.
+- Workflow **"Victoria v1 · macros"** (`EUrTUeEsoM0uABjH`): la versión vieja
+  (Black Friday), **despublicada**. Usan el mismo webhook: no publicar las dos.
+- Workflow **"Victoria · armar macros (temporal)"** (`1p75RALYo9PQ0kTC`),
+  **despublicado**: webhook con el token de Victoria para subir fotos y editar
+  macros por API. Publicarlo solo mientras se usa. Webhook `https://n8n.kobumascotas.com.ar/webhook/victoria-v1-macros`,
   registrado en Chatwoot como webhook id 3 (`victoria-v1-macros`, solo
   `message_created`).
 - Para apagarla: despublicar el workflow en n8n. No hace falta tocar Chatwoot.
