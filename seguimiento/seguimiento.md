@@ -16,3 +16,8 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 - 1066 · Mariela · propuesto "Jaja no pasa nada!" · esperando OK de Santiago
 - 441, 475, 889 y contestadores: no figuran como pendientes (nadie escribió de nuevo) · sin acción
 - Pendiente de Santiago: qué fecha vale para el precio especial (sáb 5/12 o dom 6/12)
+
+## Al 4/12 15:00
+- Santiago confirmó: precio especial hasta el *sábado 5/12*.
+- 933 · Diana · la trabajó Santiago · sin seguimiento del asistente
+- 1066 · Mariela (ya clienta: compró camas en nov) · Santiago pidió mandarle los combos · enviando intro + placa ropa + placa camas + cierre (estado 38435:ropa,camas) · esperar respuesta; si no contesta, seguimiento mañana 5/12 ~11 hs (último día del precio)
