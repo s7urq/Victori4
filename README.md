@@ -63,7 +63,7 @@ auto-cierre ("Despachamos todos los combos el lunes!" / "El precio especial…")
 | `catalogo` | texto con el link `kobumascotas.com.ar/catalogo?c=ch{{conversation.display_id}}` + texto del aviso |
 | `placa-ropa` | placa "De fiestas con Kobu" |
 | `placa-camas` | placa "Navidad con Kobu" |
-| `pregunta-fotos` | "El precio especial dura hasta el sábado 5/12" / "De dónde sos? Así te digo cuándo te llegaría!" |
+| `pregunta-fotos` | "El precio especial dura hasta el sábado 5/12" / "Querés que veamos cuándo te estaría llegando?" |
 | `auto-intro` | "Holaa, te dejo info de los combos!" |
 | `auto-cierre` | "Despachamos todos los combos el lunes!" / "El precio especial dura hasta el sábado 5/12" |
 | `fotos` | fotos de ropa, fotos de camas, "Cuál te copó más?" (hoy sin usar: `OFRECER_FOTOS = false`) |
