@@ -29,3 +29,8 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 ## Al 4/12 19:10
 - 937 · Luciana Valverde (estaba en contestadores; ahora charla con Santiago) · le pasaron datos bancarios, dijo que pasaba por el banco después de las 20 y mandó una imagen (probable comprobante) hace ~45 min sin respuesta · lo sigue Santiago: avisado
 - 111 · Pablo Siarra · pedido P-1073 en curso, respondió 👍 · nada
+
+## Al 4/12 20:10
+- 1079 · Oriana (Chihuahuas, Berazategui) · COMPRÓ combo De fiestas ($189.000) · pedido P-1074 en curso · nada (dijo "genial gracias")
+- 937 · Luciana · ya no figura pendiente (Santiago contestó)
+- 111 · Pablo · P-1073 en curso · nada
