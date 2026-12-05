@@ -59,3 +59,9 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - Ajuste en 571 Pilar: "Hoy es el último día a $189.000, sale el lunes y a Pilar te llega en el día" (los combos salen el lunes, no hoy). Sin el "extra".
 - No escribirles más hoy. Mañana domingo: ver quién contestó.
 - 79 Euge · ENVIADO 12:41 (texto de Santiago): "Buen día Euge, avanzamos?" · esperar comprobante; no escribirle más hoy
+
+## Sáb 5/12 13:07
+- 937 · Luciana Valverde (Compañía Peluda, El Calafate) · pagó y hace ~35 min mandó todos los datos de envío (sucursal Correo Argentino El Calafate) · sin respuesta · falta cargar el pedido y mandarle el "Pedido P-… en curso" · avisado a Santiago (no invento n° de pedido ni plazo a Santa Cruz)
+- 1066 · Mariela · contestó al seguimiento: "Por ahora no voy a querer nada / Muchas gracias" · propuesto cierre amable (espera OK) · ojo seña $100.000 de nov. sigue abierta
+- 79 Euge · sin respuesta todavía
+- Resto de la tanda (719, 1064, 986, 775, 1146, 571, 1061, 671) · sin respuesta
