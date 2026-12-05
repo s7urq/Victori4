@@ -86,3 +86,6 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - 914 Andy y 198 Jennifer · ya no figuran pendientes (Santiago contestó)
 - 530 Patricia · "No, gracias" al combo · nada
 - Siguen sin respuesta: 937 Luciana (~4,5 h), 317 Paula (otro estilo de ropa), 329 SB (precio x unidad), 110 Joy y 1066 Mariela (cierres propuestos)
+
+## Sáb 5/12 18:08
+- Sin novedades (solo 817 cami "No, gracias"). Siguen sin respuesta de Santiago: 79 Euge (comprobante, ~1,5 h), 937 Luciana (~5,5 h), 317 Paula, 329 SB, cierres 110 Joy / 1066 Mariela
