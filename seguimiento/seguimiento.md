@@ -89,3 +89,6 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 
 ## Sáb 5/12 18:08
 - Sin novedades (solo 817 cami "No, gracias"). Siguen sin respuesta de Santiago: 79 Euge (comprobante, ~1,5 h), 937 Luciana (~5,5 h), 317 Paula, 329 SB, cierres 110 Joy / 1066 Mariela
+
+## Sáb 5/12 19:08
+- Sin novedades. Quedan para mañana si Santiago no los atiende hoy: 79 Euge (comprobante enviado, confirmar y cargar pedido), 937 Luciana (cargar pedido), 317 Paula, 329 SB, cierres 110 Joy / 1066 Mariela
