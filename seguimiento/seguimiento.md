@@ -73,3 +73,10 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - 110 · Joy · tocó el botón sin querer ("No no / Fue sin querer") · propuesto "Jaja no pasa nada! Cualquier cosa acá estoy 🐾" o no responder
 - 79 · Euge · contestó "Hola sisi / Ya te transfiero" (hace ~2 hs) · esperar comprobante
 - 1066 · Mariela · cierre propuesto sigue esperando OK
+
+## Sáb 5/12 16:08
+- 198 · Jennifer González · Santiago le ofreció reservar con 20% y pagar lun/mar; ella mandó 2 audios hace ~35 min (no los puedo escuchar) · lo sigue Santiago: avisado
+- 317 · Paula · vio ropa, pide "Otro estilo de ropa navideña" · no invento modelos/stock · a Santiago
+- 1130 Nazarena ("Muchas gracias") y 1120 Jime (contestador) · nada
+- Siguen sin respuesta de Santiago: 914 Andy (comprobante + "cuándo sale", ~1,5 h), 937 Luciana (datos de envío, ~3,5 h), 329 SB (precio x unidad), 110 Joy, 1066 Mariela (cierres propuestos sin OK)
+- 79 Euge · "Ya te transfiero" hace ~3 h, sin comprobante
