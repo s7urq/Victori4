@@ -80,3 +80,9 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - 1130 Nazarena ("Muchas gracias") y 1120 Jime (contestador) · nada
 - Siguen sin respuesta de Santiago: 914 Andy (comprobante + "cuándo sale", ~1,5 h), 937 Luciana (datos de envío, ~3,5 h), 329 SB (precio x unidad), 110 Joy, 1066 Mariela (cierres propuestos sin OK)
 - 79 Euge · "Ya te transfiero" hace ~3 h, sin comprobante
+
+## Sáb 5/12 17:08
+- 79 · Euge · mandó imagen (probable comprobante) hace ~20 min: "Avísame cuando me las mandas porfa / Gracias" · falta confirmar pago y cargar pedido (2 moisés 50, 2 moisés 70, 1 king, 1 queen + regalos, $175k c/envío) · a Santiago
+- 914 Andy y 198 Jennifer · ya no figuran pendientes (Santiago contestó)
+- 530 Patricia · "No, gracias" al combo · nada
+- Siguen sin respuesta: 937 Luciana (~4,5 h), 317 Paula (otro estilo de ropa), 329 SB (precio x unidad), 110 Joy y 1066 Mariela (cierres propuestos)
