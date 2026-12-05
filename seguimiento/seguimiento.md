@@ -65,3 +65,11 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - 1066 · Mariela · contestó al seguimiento: "Por ahora no voy a querer nada / Muchas gracias" · propuesto cierre amable (espera OK) · ojo seña $100.000 de nov. sigue abierta
 - 79 Euge · sin respuesta todavía
 - Resto de la tanda (719, 1064, 986, 775, 1146, 571, 1061, 671) · sin respuesta
+
+## Sáb 5/12 15:08 (la ronda de las 14:07 se cortó por reinicio del worker)
+- 914 · Andy Tobias Palacios · COMPRÓ combo De fiestas ($189.000) · mandó comprobante hace ~30 min y pregunta cuándo sale; también "de los vestidos me avisan" · falta cargar pedido · propuesto: "Recibido Andy, gracias! Los combos salen el lunes, ya te paso el seguimiento 🐾" (espera OK)
+- 937 · Luciana · sigue sin respuesta hace ~2,5 hs con los datos de envío · falta cargar pedido · re-avisado a Santiago
+- 329 · SB · vio ropa, pide "Precio x unidad" · no invento precios · a Santiago
+- 110 · Joy · tocó el botón sin querer ("No no / Fue sin querer") · propuesto "Jaja no pasa nada! Cualquier cosa acá estoy 🐾" o no responder
+- 79 · Euge · contestó "Hola sisi / Ya te transfiero" (hace ~2 hs) · esperar comprobante
+- 1066 · Mariela · cierre propuesto sigue esperando OK
