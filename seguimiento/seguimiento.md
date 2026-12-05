@@ -92,3 +92,7 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 
 ## Sáb 5/12 19:08
 - Sin novedades. Quedan para mañana si Santiago no los atiende hoy: 79 Euge (comprobante enviado, confirmar y cargar pedido), 937 Luciana (cargar pedido), 317 Paula, 329 SB, cierres 110 Joy / 1066 Mariela
+
+## Sáb 5/12 20:08 (cierre del día)
+- 79 Euge · ya no figura pendiente (Santiago le contestó)
+- Para el domingo: 937 Luciana (cargar pedido, datos desde 13 hs), 317 Paula (otro estilo de ropa), 329 SB (precio x unidad), cierres 110 Joy / 1066 Mariela; mirar respuestas de la tanda de 9 (solo contestó Mariela)
