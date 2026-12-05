@@ -50,3 +50,12 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 7. 1061 Ludmila · tocó ropa, NO abrió
 8. 671 Patitas traviesas (Concordia) · tocó ropa, NO abrió
 9. 775 Sandra (recién arranca) · vio ropa, leyó
+
+## Sáb 5/12 12:24 · tanda de seguimientos ENVIADA
+- 12:08 ronda: sin novedades (pendientes solo Euge, Oriana, Pablo).
+- Santiago: "revisás todo y mandamos seguimientos?" → releídos los 9 chats a las 12:23: ninguno cambió (sin respuestas, sin mensajes de Santiago).
+- ENVIADOS 12:24 (ejecuciones 104875–104894, todas success), textos tal cual la propuesta de las 11:15:
+  1066 Mariela · 719 van · 1064 Gladis · 986 Verónica · 775 Sandra · 1146 🙌✨ · 571 Pilar · 1061 Ludmila · 671 Patitas traviesas
+- Ajuste en 571 Pilar: "Hoy es el último día a $189.000, sale el lunes y a Pilar te llega en el día" (los combos salen el lunes, no hoy). Sin el "extra".
+- No escribirles más hoy. Mañana domingo: ver quién contestó.
+- 79 Euge · recordatorio de pago todavía sin OK explícito (no enviado).
