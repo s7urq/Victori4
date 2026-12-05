@@ -58,4 +58,4 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
   1066 Mariela · 719 van · 1064 Gladis · 986 Verónica · 775 Sandra · 1146 🙌✨ · 571 Pilar · 1061 Ludmila · 671 Patitas traviesas
 - Ajuste en 571 Pilar: "Hoy es el último día a $189.000, sale el lunes y a Pilar te llega en el día" (los combos salen el lunes, no hoy). Sin el "extra".
 - No escribirles más hoy. Mañana domingo: ver quién contestó.
-- 79 Euge · recordatorio de pago todavía sin OK explícito (no enviado).
+- 79 Euge · ENVIADO 12:41 (texto de Santiago): "Buen día Euge, avanzamos?" · esperar comprobante; no escribirle más hoy
