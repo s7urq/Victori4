@@ -34,3 +34,7 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 - 1079 · Oriana (Chihuahuas, Berazategui) · COMPRÓ combo De fiestas ($189.000) · pedido P-1074 en curso · nada (dijo "genial gracias")
 - 937 · Luciana · ya no figura pendiente (Santiago contestó)
 - 111 · Pablo · P-1073 en curso · nada
+
+## Sáb 5/12 10:10
+- 79 · Euge · Santiago le ofreció algo "al mismo precio de 175, con envío"; ella eligió ("Este está bien"), recibió los datos bancarios y dijo "Dale / Gracias" anoche ~22 hs · falta el comprobante · propuesto recordatorio de pago (espera OK)
+- 1079 Oriana y 111 Pablo · ya compraron · nada
