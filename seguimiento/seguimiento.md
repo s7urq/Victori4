@@ -38,3 +38,15 @@ Formato: `chat · nombre · estado · próximo paso (cuándo)`
 ## Sáb 5/12 10:10
 - 79 · Euge · Santiago le ofreció algo "al mismo precio de 175, con envío"; ella eligió ("Este está bien"), recibió los datos bancarios y dijo "Dale / Gracias" anoche ~22 hs · falta el comprobante · propuesto recordatorio de pago (espera OK)
 - 1079 Oriana y 111 Pablo · ya compraron · nada
+
+## Sáb 5/12 11:15 · tanda de seguimientos a medida (propuesta, esperando OK)
+Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con Santiago (79 Euge, 441 Julieta, 933 Diana, 950 CARR, 475 Adrián, 889 Negro Lema) · contestadores automáticos sin respuesta humana (257, 793, 949, 1076, 1119, 1124, 1143, 1148).
+1. 1066 Mariela · vio los 2 combos, leyó, no contestó (ojo: seña $100.000 de nov.)
+2. 719 van (Gral. Madariaga) · vio los 2, leyó
+3. 1064 Gladis · vio Navidad Kobu, leyó
+4. 1146 🙌✨ · tocó los 2, NO abrió las placas
+5. 986 Verónica · vio Navidad Kobu, leyó
+6. 571 Pilar (Pilar, GBA; vende por redes) · tocó ropa, NO abrió
+7. 1061 Ludmila · tocó ropa, NO abrió
+8. 671 Patitas traviesas (Concordia) · tocó ropa, NO abrió
+9. 775 Sandra (recién arranca) · vio ropa, leyó
