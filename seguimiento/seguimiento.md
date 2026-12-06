@@ -108,3 +108,4 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - Dom 6/12 12:07 · n8n sigue sin sesión, ronda no hecha
 - Dom 6/12 13:07 · n8n sigue sin sesión, ronda no hecha
 - Dom 6/12 14:07 · n8n sigue sin sesión, ronda no hecha
+- Dom 6/12 15:07 · n8n sigue sin sesión, ronda no hecha
