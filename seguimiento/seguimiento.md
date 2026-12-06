@@ -106,3 +106,4 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - Pendiente de ayer para hoy: 79 Euge y 937 Luciana (cargar pedidos), 317 Paula, 329 SB, cierres 110 Joy / 1066 Mariela, ver respuestas de la tanda de 9
 - Dom 6/12 11:07 · n8n sigue sin sesión, ronda no hecha
 - Dom 6/12 12:07 · n8n sigue sin sesión, ronda no hecha
+- Dom 6/12 13:07 · n8n sigue sin sesión, ronda no hecha
