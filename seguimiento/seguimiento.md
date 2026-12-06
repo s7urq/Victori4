@@ -96,3 +96,7 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 ## Sáb 5/12 20:08 (cierre del día)
 - 79 Euge · ya no figura pendiente (Santiago le contestó)
 - Para el domingo: 937 Luciana (cargar pedido, datos desde 13 hs), 317 Paula (otro estilo de ropa), 329 SB (precio x unidad), cierres 110 Joy / 1066 Mariela; mirar respuestas de la tanda de 9 (solo contestó Mariela)
+
+## Sáb 5/12 21:08
+- 79 · Euge (Mi Spa Canino, Pilar) · hace ~1 h mandó sus datos de envío (sucursal Correo Argentino Pilar) · falta cargar pedido y mandar "Pedido en curso" · para Santiago (mañana si no hoy)
+- Resto sin cambios (ver cierre 20:08)
