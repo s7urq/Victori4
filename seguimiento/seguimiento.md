@@ -115,3 +115,4 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - Dom 6/12 19:07 · n8n sigue sin sesión, ronda no hecha
 - Dom 6/12 20:07 · n8n sigue sin sesión, ronda no hecha. Cierre del día: domingo entero sin poder leer chats (10:07→20:07).
   Pendiente para lun 7/12 10 hs: revisar respuestas de la tanda de 9 (sáb 12:24), pedidos Euge (79) y Luciana (937) para cargar antes del despacho, dudas Paula (317) y SB (329), cierres Joy (110) y Mariela (1066).
+- Dom 6/12 21:07 · n8n sigue sin sesión, última ronda del día no hecha
