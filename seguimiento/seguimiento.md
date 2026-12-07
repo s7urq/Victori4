@@ -117,3 +117,4 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
   Pendiente para lun 7/12 10 hs: revisar respuestas de la tanda de 9 (sáb 12:24), pedidos Euge (79) y Luciana (937) para cargar antes del despacho, dudas Paula (317) y SB (329), cierres Joy (110) y Mariela (1066).
 - Dom 6/12 21:07 · n8n sigue sin sesión, última ronda del día no hecha
 - Lun 7/12 10:07 · n8n sigue sin sesión, ronda no hecha (día de despacho de combos)
+- Lun 7/12 11:07 · n8n sigue sin sesión, ronda no hecha
