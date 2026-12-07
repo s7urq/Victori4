@@ -119,3 +119,4 @@ Excluidos: ya compraron (1079 Oriana, 111 Pablo, 937 Luciana) · charlando con S
 - Lun 7/12 10:07 · n8n sigue sin sesión, ronda no hecha (día de despacho de combos)
 - Lun 7/12 11:07 · n8n sigue sin sesión, ronda no hecha
 - Lun 7/12 12:08 · n8n sigue sin sesión, ronda no hecha
+- Lun 7/12 13:07 · n8n sigue sin sesión, ronda no hecha
