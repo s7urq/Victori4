@@ -64,9 +64,10 @@ No asigna, no etiqueta, no toma ni pasa chats.
   (id 2) y `cat` (id 3); la copia está en `respaldo/`. **Victoria v1 sigue
   apuntando a los ids 1 y 3, que ya no existen**: hay que actualizar `MACROS`
   en `logica.js` o despublicarla.
-- Macro nueva: `anuncio` (id 12), para la gente que escribe desde el anuncio:
-  saludo, la placa de Fiestas, los 2 combos con precio, link al catálogo y
-  "contame qué te interesa".
+- Macro `#1` (id 12; antes `anuncio`): primer mensaje para la gente del
+  anuncio de Fiestas. Saludo, placa, los 2 combos con precio, catálogo y
+  cierre "¿Tenés pet shop o lo viste para tus perritos?". Se prueba con ~50
+  chats.
 - Macro nueva: `combos` (id 13), para cuando se habla de los 2 combos fuera de
   catálogo (Fiestas con Kobu: 30 prendas $189.000 y 5 camas + 30 prendas
   $342.000). Manda la placa (una sola imagen JPG) y "¿Cuál de los dos te
