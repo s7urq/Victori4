@@ -65,7 +65,8 @@ No asigna, no etiqueta, no toma ni pasa chats.
   apuntando a los ids 1 y 3, que ya no existen**: hay que actualizar `MACROS`
   en `logica.js` o despublicarla.
 - Macro nueva: `anuncio` (id 12), para la gente que escribe desde el anuncio:
-  saludo, link al catálogo y "contame qué estás buscando". Solo texto.
+  saludo, la placa de Fiestas, los 2 combos con precio, link al catálogo y
+  "contame qué te interesa".
 - Macro nueva: `combos` (id 13), para cuando se habla de los 2 combos fuera de
   catálogo (Fiestas con Kobu: 30 prendas $189.000 y 5 camas + 30 prendas
   $342.000). Manda la placa (una sola imagen JPG) y "¿Cuál de los dos te
