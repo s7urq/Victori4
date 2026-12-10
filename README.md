@@ -60,8 +60,12 @@ No asigna, no etiqueta, no toma ni pasa chats.
   `message_created`).
 - Para apagarla: despublicar el workflow en n8n. No hace falta tocar Chatwoot.
 - Usa la credencial del token de la agente Victoria (header `api-access-token`).
-- Macros de Chatwoot: `combo` (id 1) y `cat` (id 3). Si se borran y se
-  rehacen, cambian los ids: actualizar `MACROS` en `logica.js`.
+- Macros de Chatwoot: el 10/12/2026 se borraron `combo` (id 1), `fotos combo`
+  (id 2) y `cat` (id 3); la copia está en `respaldo/`. **Victoria v1 sigue
+  apuntando a los ids 1 y 3, que ya no existen**: hay que actualizar `MACROS`
+  en `logica.js` o despublicarla.
+- Macro nueva: `anuncio` (id 12), para la gente que escribe desde el anuncio:
+  saludo, link al catálogo y "contame qué estás buscando". Solo texto.
 
 ## Legado
 
